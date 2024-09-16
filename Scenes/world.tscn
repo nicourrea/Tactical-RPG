@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=4 uid="uid://dlvrhwd6b43w8"]
 
-[ext_resource type="Script" path="res://level.gd" id="1_36f6b"]
+[ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
 [ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Tony.png" id="4_e3ay2"]
