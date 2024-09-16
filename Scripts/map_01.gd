@@ -34,6 +34,8 @@ func _input(event: InputEvent) -> void:
 			var local_click_pose = self.to_local(event.global_position)
 			# get x and y index of the tile set of tile clicked
 			var clicked_cell = self.local_to_map(local_click_pose)
+			if(!self.get_cell_tile_data(clicked_cell).get_custom_data("Walkable")):
+				return
 			# get local center of the tile then convert it to global coordinates
 			var global_center_tile = to_global(get_center_from_index(clicked_cell.x, clicked_cell.y))
 			# move the character to calculated coordinates
