@@ -87,3 +87,15 @@ sprite_frames = SubResource("SpriteFrames_f1r8y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="characters/tony"]
 shape = SubResource("RectangleShape2D_q5o11")
 one_way_collision_margin = 0.0
+
+[node name="tony2" type="AnimatableBody2D" parent="characters"]
+unique_name_in_owner = true
+sync_to_physics = false
+script = ExtResource("4_04usy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="characters/tony2"]
+sprite_frames = SubResource("SpriteFrames_f1r8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="characters/tony2"]
+shape = SubResource("RectangleShape2D_q5o11")
+one_way_collision_margin = 0.0

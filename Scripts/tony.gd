@@ -14,4 +14,7 @@ func select():
 	self.get_node("AnimatedSprite2D").play("selected")
 	
 func unselect():
-	self.get_node("AnimatedSprite2D").play("default")
+	self.get_node("AnimatedSprite2D").play("default", 0)
+	
+func global_point_in_hitbox(xy: Vector2i) -> bool:	
+	return self.get_node("CollisionShape2D").get_shape().get_rect().has_point(to_local(xy))
