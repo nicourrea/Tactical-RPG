@@ -1,10 +1,12 @@
-[gd_scene load_steps=12 format=4 uid="uid://c0ar4v4oodsg4"]
+[gd_scene load_steps=17 format=4 uid="uid://dlvrhwd6b43w8"]
 
-[ext_resource type="Script" path="res://level.gd" id="1_36f6b"]
+[ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Texture2D" uid="uid://d2ns6bhemwe0c" path="res://Assets/Sprites/wall.png" id="2_lpk40"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
+[ext_resource type="Script" path="res://Scripts/tony.gd" id="4_04usy"]
 [ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Tony.png" id="4_e3ay2"]
+[ext_resource type="Texture2D" uid="uid://d3jc63bamqpws" path="res://Assets/Sprites/yellow_tony.png" id="6_kabc7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pk1ek"]
 texture = ExtResource("2_lpk40")
@@ -32,6 +34,14 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("4_e3ay2")
 region = Rect2(32, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8f8p"]
+atlas = ExtResource("6_kabc7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iue8x"]
+atlas = ExtResource("6_kabc7")
+region = Rect2(32, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_f1r8y"]
 animations = [{
 "frames": [{
@@ -42,9 +52,23 @@ animations = [{
 "texture": SubResource("AtlasTexture_aommk")
 }],
 "loop": true,
-"name": &"new_animation",
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8f8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iue8x")
+}],
+"loop": true,
+"name": &"selected",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5o11"]
+size = Vector2(32, 32)
 
 [node name="world" type="Node2D"]
 
@@ -65,7 +89,23 @@ script = ExtResource("3_f1m6t")
 [node name="tony" type="AnimatableBody2D" parent="characters"]
 unique_name_in_owner = true
 sync_to_physics = false
+script = ExtResource("4_04usy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="characters/tony"]
 sprite_frames = SubResource("SpriteFrames_f1r8y")
-animation = &"new_animation"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="characters/tony"]
+shape = SubResource("RectangleShape2D_q5o11")
+one_way_collision_margin = 0.0
+
+[node name="tony2" type="AnimatableBody2D" parent="characters"]
+unique_name_in_owner = true
+sync_to_physics = false
+script = ExtResource("4_04usy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="characters/tony2"]
+sprite_frames = SubResource("SpriteFrames_f1r8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="characters/tony2"]
+shape = SubResource("RectangleShape2D_q5o11")
+one_way_collision_margin = 0.0
