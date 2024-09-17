@@ -66,7 +66,8 @@ func check_character_clicked_(global_pose: Vector2i) -> AnimatableBody2D:
 func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: Vector2i):
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
 	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(clicked_cell_index)
-	move_character(character, global_center_tile_pose)
+	if(self.map.get_cell_tile_data(clicked_cell_index).get_custom_data("Walkable")):
+		move_character(character, global_center_tile_pose)
 	
 	
 
