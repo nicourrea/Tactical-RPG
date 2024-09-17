@@ -1,12 +1,9 @@
-[gd_scene load_steps=16 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=7 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
-[ext_resource type="Script" path="res://Scripts/tony.gd" id="4_04usy"]
-[ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Tony.png" id="4_e3ay2"]
 [ext_resource type="PackedScene" uid="uid://q55v10rs585m" path="res://Scenes/Characters/tony.tscn" id="4_kknk3"]
-[ext_resource type="Texture2D" uid="uid://d3jc63bamqpws" path="res://Assets/Sprites/yellow_tony.png" id="6_kabc7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wpyo"]
 texture = ExtResource("2_lvrni")
@@ -16,50 +13,6 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_a8diq"]
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_4wpyo")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_buq27"]
-atlas = ExtResource("4_e3ay2")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aommk"]
-atlas = ExtResource("4_e3ay2")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g8f8p"]
-atlas = ExtResource("6_kabc7")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iue8x"]
-atlas = ExtResource("6_kabc7")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_f1r8y"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_buq27")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aommk")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g8f8p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iue8x")
-}],
-"loop": true,
-"name": &"selected",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5o11"]
-size = Vector2(32, 32)
 
 [node name="world" type="Node2D"]
 
@@ -80,14 +33,4 @@ script = ExtResource("3_f1m6t")
 [node name="tony" parent="characters" instance=ExtResource("4_kknk3")]
 unique_name_in_owner = true
 
-[node name="tony2" type="AnimatableBody2D" parent="characters"]
-unique_name_in_owner = true
-sync_to_physics = false
-script = ExtResource("4_04usy")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="characters/tony2"]
-sprite_frames = SubResource("SpriteFrames_f1r8y")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="characters/tony2"]
-shape = SubResource("RectangleShape2D_q5o11")
-one_way_collision_margin = 0.0
+[node name="tony2" parent="characters" instance=ExtResource("4_kknk3")]

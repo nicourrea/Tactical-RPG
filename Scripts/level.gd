@@ -17,13 +17,12 @@ func _ready() -> void:
 	# loads node refrence using unique names
 	# you can give unique names by right clicking on a node and selecting "access as uniqiue name"
 	self.player_node = %tony
-	self.player_node2 = %tony2
+	self.player_node2 = $characters/tony2
 	self.map = %map_01
 	
 	self.move_character_to_clicked_tile(self.player_node, Vector2i(100, 100))
 	self.move_character_to_clicked_tile(self.player_node2, Vector2i(200, 200))
-
-
+	#@onready var tony_2: PackedScene = $characters/tony2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
