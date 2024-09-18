@@ -1,11 +1,14 @@
 extends Node
 
-var characters
+var characters: Array[Character]
 var map: TileMapLayer
+@export var frames: SpriteFrames
+@export var amt_characters: int
+
 
 # Stores the currently selected character, null if no character is selected
 # suggestion: add a setter to automatically perform required actions to swap selected_character 
-var selected_character_: AnimatableBody2D
+var selected_character_: Character
 
 
 # Called when the node enters the scene tree for the first time.
@@ -16,12 +19,16 @@ func _ready() -> void:
 	# trailing underscore means variable could be null, and should, always test for null before using
 	
 	self.selected_character_ = null
-	characters = self.get_tree().get_nodes_in_group("characters")
+	for i in range(amt_characters):
+		characters.append(Character.new(frames))
+	
+
 	
 	self.map = %map_01
   	# give starting positions to the characters
 	var x: int = 0
 	for c in characters:
+		add_child(c)
 		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
 		x += 32
 
@@ -58,13 +65,13 @@ func _input(event: InputEvent) -> void:
 					# a tile was clicked, but no character is currently selected
 					pass
 			
-func check_character_clicked_(global_pose: Vector2i) -> AnimatableBody2D:
+func check_character_clicked_(global_pose: Vector2i) -> Character:
 	for c in characters:
 		if(c.global_point_in_hitbox(global_pose)):
 			return c
 	return null
 
-func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: Vector2i) -> void:
+func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i) -> void:
 	# moves the character passed in to the tile corresponding to the clicked_pose
 	# use this function to move a character to the center of the clicked tile
 	
@@ -79,7 +86,7 @@ func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: V
 	
 	
 
-func move_character(character: AnimatableBody2D, xy: Vector2i) -> void:
+func move_character(character: Character, xy: Vector2i) -> void:
 	# move the passed character to the x and y coordinate, global_coordinate
 	character.position.x = xy.x
 	character.position.y = xy.y
