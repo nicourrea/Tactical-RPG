@@ -29,7 +29,7 @@ sources/0 = SubResource("TileSetAtlasSource_rm6sq")
 [node name="level" type="Node" parent="."]
 script = ExtResource("1_36f6b")
 frames = ExtResource("5_mgfbf")
-amt_characters = 2
+amt_characters = 4
 
 [node name="map" type="Node2D" parent="level"]
 

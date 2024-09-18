@@ -2,7 +2,11 @@ extends Node
 
 var characters: Array[Character]
 var map: TileMapLayer
+
+# animations to give the characters
 @export var frames: SpriteFrames
+
+# number of characters we want
 @export var amt_characters: int
 
 
@@ -19,23 +23,24 @@ func _ready() -> void:
 	# trailing underscore means variable could be null, and should, always test for null before using
 	
 	self.selected_character_ = null
-	for i in range(amt_characters):
-		characters.append(Character.new(frames))
 	
-
+	# spawn in the number of characters we want
+	for i in range(amt_characters):
+		var c = load("res://Scenes/Characters/character.tscn").instantiate()
+		c.actual_init(frames)
+		add_child(c)
+		characters.append(c)
 	
 	self.map = %map_01
   	# give starting positions to the characters
 	var x: int = 0
 	for c in characters:
-		add_child(c)
 		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
 		x += 32
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
