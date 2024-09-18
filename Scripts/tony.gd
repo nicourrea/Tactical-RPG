@@ -1,9 +1,11 @@
 extends AnimatableBody2D
 
+@export var Frames: SpriteFrames
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	self.find_child("AnimatedSprite2D").sprite_frames = Frames
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
