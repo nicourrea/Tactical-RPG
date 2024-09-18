@@ -2,6 +2,9 @@ extends Node
 
 var characters
 var map: TileMapLayer
+
+# Stores the currently selected character, null if no character is selected
+# suggestion: add a setter to automatically perform required actions to swap selected_character 
 var selected_character_: AnimatableBody2D
 
 
@@ -11,18 +14,16 @@ func _ready() -> void:
 	# perhaps have a default selected character that does nothing, dont really like that though
 	# gonna keep nullablilty to be hinted by the name
 	# trailing underscore means variable could be null, and should, always test for null before using
+	
 	self.selected_character_ = null
 	characters = self.get_tree().get_nodes_in_group("characters")
 	
 	self.map = %map_01
+  # give starting positions to the characters
 	var x: int = 0
 	for c in characters:
 		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
 		x += 32
-	
-	# self.move_character_to_clicked_tile(self.player_node, Vector2i(100, 100))
-	# self.move_character_to_clicked_tile(self.player_node2, Vector2i(200, 200))
-	#@onready var tony_2: PackedScene = $characters/tony2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -32,14 +33,18 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			# click event
+			# check to see if any characters got clicked, then store it in clicked_character_
 			var clicked_character_ = self.check_character_clicked_(event.global_position)
 			
 			if clicked_character_ != null:
 				# a character was clicked, for now just make it the selected unit
 				if self.selected_character_ == clicked_character_:
+					# unselect character
 					self.selected_character_.unselect()
 					self.selected_character_ = null
 				else:
+					# swap selected character
 					if self.selected_character_ != null:
 						self.selected_character_.unselect()
 					self.selected_character_ = clicked_character_
@@ -59,16 +64,23 @@ func check_character_clicked_(global_pose: Vector2i) -> AnimatableBody2D:
 			return c
 	return null
 
-func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: Vector2i):
+func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: Vector2i) -> void:
+	# moves the character passed in to the tile corresponding to the clicked_pose
+	# use this function to move a character to the center of the clicked tile
+	
+	# get index of the cell clicked
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
+	
+	# get global position of the point we want to move to
 	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(clicked_cell_index)
 	if(self.map.get_cell_tile_data(clicked_cell_index).get_custom_data("Walkable")):
+		# move the character to that position
 		move_character(character, global_center_tile_pose)
 	
 	
 
-func move_character(character: AnimatableBody2D, xy: Vector2i):
-	# move the passed character to the x and y coordinate,
+func move_character(character: AnimatableBody2D, xy: Vector2i) -> void:
+	# move the passed character to the x and y coordinate, global_coordinate
 	character.position.x = xy.x
 	character.position.y = xy.y
 	
