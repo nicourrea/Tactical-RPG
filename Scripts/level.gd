@@ -19,7 +19,7 @@ func _ready() -> void:
 	characters = self.get_tree().get_nodes_in_group("characters")
 	
 	self.map = %map_01
-  # give starting positions to the characters
+  	# give starting positions to the characters
 	var x: int = 0
 	for c in characters:
 		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
