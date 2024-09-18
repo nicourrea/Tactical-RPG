@@ -1,49 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://q55v10rs585m"]
+[gd_scene load_steps=3 format=3 uid="uid://dv4nakdm3nhmt"]
 
 [ext_resource type="Script" path="res://Scripts/tony.gd" id="1_26awg"]
-[ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Tony.png" id="2_ce7dc"]
-[ext_resource type="Texture2D" uid="uid://d3jc63bamqpws" path="res://Assets/Sprites/yellow_tony.png" id="3_jx7kh"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_buq27"]
-atlas = ExtResource("2_ce7dc")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aommk"]
-atlas = ExtResource("2_ce7dc")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g8f8p"]
-atlas = ExtResource("3_jx7kh")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iue8x"]
-atlas = ExtResource("3_jx7kh")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_f1r8y"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_buq27")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aommk")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g8f8p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iue8x")
-}],
-"loop": true,
-"name": &"selected",
-"speed": 5.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5o11"]
 size = Vector2(32, 32)
@@ -53,7 +10,6 @@ sync_to_physics = false
 script = ExtResource("1_26awg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_f1r8y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_q5o11")

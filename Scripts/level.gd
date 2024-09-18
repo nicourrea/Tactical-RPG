@@ -1,7 +1,6 @@
 extends Node
 
-var player_node: AnimatableBody2D
-var player_node2: AnimatableBody2D
+var characters
 var map: TileMapLayer
 var selected_character_: AnimatableBody2D
 
@@ -13,15 +12,16 @@ func _ready() -> void:
 	# gonna keep nullablilty to be hinted by the name
 	# trailing underscore means variable could be null, and should, always test for null before using
 	self.selected_character_ = null
+	characters = self.get_tree().get_nodes_in_group("characters")
 	
-	# loads node refrence using unique names
-	# you can give unique names by right clicking on a node and selecting "access as uniqiue name"
-	self.player_node = %tony
-	self.player_node2 = $characters/tony2
 	self.map = %map_01
+	var x: int = 0
+	for c in characters:
+		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
+		x += 32
 	
-	self.move_character_to_clicked_tile(self.player_node, Vector2i(100, 100))
-	self.move_character_to_clicked_tile(self.player_node2, Vector2i(200, 200))
+	# self.move_character_to_clicked_tile(self.player_node, Vector2i(100, 100))
+	# self.move_character_to_clicked_tile(self.player_node2, Vector2i(200, 200))
 	#@onready var tony_2: PackedScene = $characters/tony2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -54,13 +54,10 @@ func _input(event: InputEvent) -> void:
 					pass
 			
 func check_character_clicked_(global_pose: Vector2i) -> AnimatableBody2D:
-	# assume characters dont collide, ie can only click a single character at a time
-	if self.player_node.global_point_in_hitbox(global_pose):
-		return self.player_node
-	elif self.player_node2.global_point_in_hitbox(global_pose):
-		return self.player_node2
-	else:
-		return null
+	for c in characters:
+		if(c.global_point_in_hitbox(global_pose)):
+			return c
+	return null
 
 func move_character_to_clicked_tile(character: AnimatableBody2D, clicked_pose: Vector2i):
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)

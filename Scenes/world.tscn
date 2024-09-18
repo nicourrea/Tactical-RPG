@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=8 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
-[ext_resource type="PackedScene" uid="uid://q55v10rs585m" path="res://Scenes/Characters/tony.tscn" id="4_kknk3"]
+[ext_resource type="PackedScene" uid="uid://dv4nakdm3nhmt" path="res://Scenes/Characters/tony.tscn" id="4_kknk3"]
+[ext_resource type="SpriteFrames" uid="uid://dp0cxefgqbr5n" path="res://Assets/tony_sprite_frames.tres" id="5_mgfbf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wpyo"]
 texture = ExtResource("2_lvrni")
@@ -30,7 +31,9 @@ script = ExtResource("3_f1m6t")
 
 [node name="characters" type="Node" parent="."]
 
-[node name="tony" parent="characters" instance=ExtResource("4_kknk3")]
+[node name="tony" parent="characters" groups=["characters"] instance=ExtResource("4_kknk3")]
 unique_name_in_owner = true
+Frames = ExtResource("5_mgfbf")
 
-[node name="tony2" parent="characters" instance=ExtResource("4_kknk3")]
+[node name="tony2" parent="characters" groups=["characters"] instance=ExtResource("4_kknk3")]
+Frames = ExtResource("5_mgfbf")
