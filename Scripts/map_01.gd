@@ -21,4 +21,3 @@ func get_global_center_from_index(index2: Vector2i) -> Vector2i:
 	var x = index2.x
 	var y = index2.y
 	return to_global(Vector2i(x * size_x + size_x/2, y * size_y + size_y/2))
-	
