@@ -1,4 +1,4 @@
-extends Node
+class_name CharacterData
 
 #stats
 var level: int
@@ -26,8 +26,8 @@ var defense_growth: float
 var resistance_growth: float
 
 #animation stuff
-var animations: Dictionary
-var current_animation: String
+var animations: SpriteFrames
+
 #setters
 func _init(level: int, hp: int, max_hp: int, strength: int, magic: int, skill: int, speed: int, luck: int, defense: int, resistance: int, movement_range: int, experience: int, hp_growth: float, strength_growth: float, magic_growth: float, skill_growth: float, speed_growth: float, luck_growth: float, defense_growth: float, resistance_growth: float) -> void:
 	self.name = name
@@ -55,10 +55,4 @@ func _init(level: int, hp: int, max_hp: int, strength: int, magic: int, skill: i
 	self.animations = animations
 	self.current_animation = current_animation
 	
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
