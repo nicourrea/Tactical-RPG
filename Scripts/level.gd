@@ -24,12 +24,17 @@ func _ready() -> void:
 	
 	self.selected_character_ = null
 	
+	
+	
 	# spawn in the number of characters we want
 	for i in range(amt_characters):
-		var c = load("res://Scenes/Characters/character.tscn").instantiate()
-		c.actual_init(frames)
+		# load character data
+		var character_data: CharacterData = CharacterData.new(frames)
+		var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 		add_child(c)
 		characters.append(c)
+		
+	print(characters)
 	
 	self.map = %map_01
   	# give starting positions to the characters

@@ -13,8 +13,9 @@ func _ready() -> void:
 # for what ever reason, calling Character.new() does not load children that are also scenes
 # the load(...) still works however. We cant pass arguements to the load, so we are stuck to make
 # our own init
-func actual_init(frames: SpriteFrames) -> void:
-	self.Frames = frames
+func with_data(data: CharacterData) -> Character:
+	self.Frames = data.animations
+	return self
 
 # for the following functions, pass them down the the correct node
 func select():

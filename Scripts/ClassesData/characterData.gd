@@ -1,0 +1,35 @@
+class_name CharacterData
+
+#stats
+var level: int
+var hp: int
+var max_hp: int
+var mp: int
+var strength: int
+var magic: int
+var skill: int
+var speed: int
+var luck: int
+var defense: int
+var resistance: int
+var movement_range: int
+var experience: int
+
+#FE-style growth rates
+var hp_growth: float
+var strength_growth: float
+var magic_growth: float
+var skill_growth: float
+var speed_growth: float
+var luck_growth: float
+var defense_growth: float
+var resistance_growth: float
+
+#animation stuff
+var animations: SpriteFrames
+
+#setters
+func _init(animations: SpriteFrames) -> void:
+	self.animations = animations
+
+	
