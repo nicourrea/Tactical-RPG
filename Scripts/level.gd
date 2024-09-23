@@ -1,6 +1,6 @@
 extends Node
 
-var characters: Array[Character]
+# var characters: Array[Character]
 var map: TileMapLayer
 
 # animations to give the characters
@@ -11,20 +11,23 @@ var map: TileMapLayer
 
 
 # Stores the currently selected character, null if no character is selected
-# suggestion: add a setter to automatically perform required actions to swap selected_character 
 var selected_character_: Character
+var forces: Array[Array]
+var _index_of_active_force: int = 0
+var active_force: Array[Character] :
+	get:
+		return forces[_index_of_active_force]
+
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# todo using null seems too risky imo, thinking of other solutions to having nothing selected
-	# perhaps have a default selected character that does nothing, dont really like that though
-	# gonna keep nullablilty to be hinted by the name
-	# trailing underscore means variable could be null, and should, always test for null before using
 	
 	self.selected_character_ = null
 	
-	
+	var player_force: Array[Character]
+	var enemy_force: Array[Character]
+	forces = [player_force, enemy_force]
 	
 	# spawn in the number of characters we want
 	for i in range(amt_characters):
@@ -32,16 +35,24 @@ func _ready() -> void:
 		var character_data: CharacterData = CharacterData.new(frames)
 		var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 		add_child(c)
-		characters.append(c)
 		
-	print(characters)
+		# split into teams
+		if i % 2 == 0:
+			player_force.append(c)
+		else:
+			enemy_force.append(c)
 	
 	self.map = %map_01
   	# give starting positions to the characters
 	var x: int = 0
-	for c in characters:
-		self.move_character_to_clicked_tile(c, Vector2i(100, 100+x))
-		x += 32
+	var y: int = 0
+	
+	for f in forces:
+		for c in f:
+			self.move_character_to_clicked_tile(c, Vector2i(100+y, 100+x))
+			x += 32
+		x = 0
+		y += 64
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -55,31 +66,46 @@ func _input(event: InputEvent) -> void:
 			var clicked_character_ = self.check_character_clicked_(event.global_position)
 			
 			if clicked_character_ != null:
-				# a character was clicked, for now just make it the selected unit
-				if self.selected_character_ == clicked_character_:
-					# unselect character
-					self.selected_character_.unselect()
-					self.selected_character_ = null
-				else:
-					# swap selected character
-					if self.selected_character_ != null:
-						self.selected_character_.unselect()
-					self.selected_character_ = clicked_character_
-					self.selected_character_.select()
+				if clicked_character_ in active_force:
+					set_selected_character_(clicked_character_)
+				elif can_attack_selected(clicked_character_):
+					print("character ", clicked_character_, " attacks ", selected_character_)
+					end_character_turn()
 			else:
 				# character was not clicked
 				if self.selected_character_ != null:
 					# move selected character
 					move_character_to_clicked_tile(self.selected_character_, event.position)
+					end_character_turn()
 				else:
 					# a tile was clicked, but no character is currently selected
 					pass
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
-	for c in characters:
-		if(c.global_point_in_hitbox(global_pose)):
-			return c
+	# returns the character that was clicked
+	# returns null if no character is clicked
+	for f in forces:
+		for c in f:
+			if(c.global_point_in_hitbox(global_pose)):
+				return c
 	return null
+	
+func end_character_turn() -> void:
+	# temp implementation of end_character_turn
+	# for now when the characters ends it turn, the force ends it turn
+	set_selected_character_(null)
+	end_force_turn()
+	
+func end_force_turn() -> void:
+	# temp implementation of end_force_turn
+	# add end_turn() func when each force has ended their turn
+	print("ending force ", _index_of_active_force, "'s turn")
+	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
+	
+func end_turn() -> void:
+	# call when all forces finished their turn
+	pass
+
 
 func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i) -> void:
 	# moves the character passed in to the tile corresponding to the clicked_pose
@@ -94,7 +120,50 @@ func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i
 		# move the character to that position
 		move_character(character, global_center_tile_pose)
 	
+func can_attack_selected(character_: Character) -> bool:
+	# a character is allowed to attack another character if they are apart of two different forces
+	if character_ == null or selected_character_ == null:
+		return false
+	# check to see if the two characters are apart of the same force
+	if is_same(get_character_force(character_), get_character_force(selected_character_)):
+		return false
+	return true
+		
 	
+func get_character_force(character: Character) -> Array[Character]:
+	# returns the force the character is part of
+	for f in forces:
+		if character in f:
+			return f
+	print("ERROR, character is not in a force")
+	return forces[0]
+
+
+func set_selected_character_(character_: Character):
+	# sets the passed in character to the selected character then returns that selected character
+	# if the character passed in is the same as the selected character set selected_character to null
+	# if passed in character is null, unselect character and return null
+	if character_ == null:
+		if selected_character_ != null:
+			# unselect character
+			selected_character_.unselect()
+			selected_character_ = null
+		return selected_character_  # selected_character_ is always null here
+		
+	if character_ == selected_character_:
+		# unselect character and set to null, selected_character_ cant be null here
+		if selected_character_ != null:
+			selected_character_.unselect()
+			selected_character_ = null
+		return selected_character_  # selected_character_ is always null here
+		
+	# here we know that the selected_characters is going to be set to a character
+	if selected_character_ != null:
+		selected_character_.unselect()
+	selected_character_ = character_
+	selected_character_.select()
+	return selected_character_
+		
 
 func move_character(character: Character, xy: Vector2i) -> void:
 	# move the passed character to the x and y coordinate, global_coordinate
