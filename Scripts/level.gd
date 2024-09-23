@@ -13,7 +13,11 @@ var map: TileMapLayer
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
 var forces: Array[Array]
-var active_force: Array[Character]
+var _index_of_active_force: int = 0
+var active_force: Array[Character] :
+	get:
+		return forces[_index_of_active_force]
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -49,8 +53,6 @@ func _ready() -> void:
 			x += 32
 		x = 0
 		y += 64
-		
-	active_force = forces[0]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -68,21 +70,41 @@ func _input(event: InputEvent) -> void:
 					set_selected_character_(clicked_character_)
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
+					end_character_turn()
 			else:
 				# character was not clicked
 				if self.selected_character_ != null:
 					# move selected character
 					move_character_to_clicked_tile(self.selected_character_, event.position)
+					end_character_turn()
 				else:
 					# a tile was clicked, but no character is currently selected
 					pass
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
+	# returns the character that was clicked
+	# returns null if no character is clicked
 	for f in forces:
 		for c in f:
 			if(c.global_point_in_hitbox(global_pose)):
 				return c
 	return null
+	
+func end_character_turn() -> void:
+	# temp implementation of end_character_turn
+	# for now when the characters ends it turn, the force ends it turn
+	set_selected_character_(null)
+	end_force_turn()
+	
+func end_force_turn() -> void:
+	# temp implementation of end_force_turn
+	# add end_turn() func when each force has ended their turn
+	print("ending force ", _index_of_active_force, "'s turn")
+	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
+	
+func end_turn() -> void:
+	# call when all forces finished their turn
+	pass
 
 
 func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i) -> void:
@@ -109,6 +131,7 @@ func can_attack_selected(character_: Character) -> bool:
 		
 	
 func get_character_force(character: Character) -> Array[Character]:
+	# returns the force the character is part of
 	for f in forces:
 		if character in f:
 			return f
