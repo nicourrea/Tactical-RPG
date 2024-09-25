@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=10 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
+[ext_resource type="SpriteFrames" uid="uid://dmp3h8xv5yvmk" path="res://Assets/SpriteFrames/bluedude.tres" id="2_aq8vk"]
 [ext_resource type="Texture2D" uid="uid://d2ns6bhemwe0c" path="res://Assets/Sprites/wall.png" id="2_lpk40"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
-[ext_resource type="SpriteFrames" uid="uid://dp0cxefgqbr5n" path="res://Assets/tony_sprite_frames.tres" id="5_mgfbf"]
+[ext_resource type="SpriteFrames" uid="uid://dd10434pr0x32" path="res://Assets/SpriteFrames/redguy.tres" id="3_otuv6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rm6sq"]
 texture = ExtResource("2_lpk40")
@@ -28,7 +29,8 @@ sources/0 = SubResource("TileSetAtlasSource_rm6sq")
 
 [node name="level" type="Node" parent="."]
 script = ExtResource("1_36f6b")
-frames = ExtResource("5_mgfbf")
+bluedude = ExtResource("2_aq8vk")
+redguy = ExtResource("3_otuv6")
 amt_characters = 4
 
 [node name="map" type="Node2D" parent="level"]

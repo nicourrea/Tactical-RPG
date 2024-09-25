@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3jc63bamqpws"
-path="res://.godot/imported/yellow_tony.png-1373df2fef68bc135c7cf9c2f15d56e3.ctex"
+path="res://.godot/imported/yellow_tony.png-7c91bddf56953f52eba63c0dbfcbfa69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/yellow_tony.png"
-dest_files=["res://.godot/imported/yellow_tony.png-1373df2fef68bc135c7cf9c2f15d56e3.ctex"]
+source_file="res://Assets/Sprites/Characters/yellow_tony.png"
+dest_files=["res://.godot/imported/yellow_tony.png-7c91bddf56953f52eba63c0dbfcbfa69.ctex"]
 
 [params]
 

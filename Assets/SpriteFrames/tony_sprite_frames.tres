@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://dp0cxefgqbr5n"]
 
-[ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Tony.png" id="1_sceq7"]
-[ext_resource type="Texture2D" uid="uid://d3jc63bamqpws" path="res://Assets/Sprites/yellow_tony.png" id="2_jn4pw"]
+[ext_resource type="Texture2D" uid="uid://bg6r0f6ds487m" path="res://Assets/Sprites/Characters/Tony.png" id="1_sceq7"]
+[ext_resource type="Texture2D" uid="uid://d3jc63bamqpws" path="res://Assets/Sprites/Characters/yellow_tony.png" id="2_jn4pw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sqya1"]
 atlas = ExtResource("1_sceq7")

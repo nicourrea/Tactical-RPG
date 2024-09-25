@@ -10,12 +10,17 @@ func _ready() -> void:
 func load_animations(frames: SpriteFrames):
 	Frames = frames
 	self.find_child("AnimatedSprite2D").sprite_frames = Frames
+	self.get_node("AnimatedSprite2D").play("default", 0.1)
+	# self.find_child("AnimatedSprite2D").modulate = Color(0.5, 0.5, 0.5)
+	
 	
 func select():
-	self.get_node("AnimatedSprite2D").play("selected")
-	
+	self.get_node("AnimatedSprite2D").play("selected", 1)
+
+
 func unselect():
-	self.get_node("AnimatedSprite2D").play("default", 0)
+	self.get_node("AnimatedSprite2D").play("default", 0.1)
+
 	
 func global_point_in_hitbox(xy: Vector2i) -> bool:	
 	return self.get_node("CollisionShape2D").get_shape().get_rect().has_point(to_local(xy))
