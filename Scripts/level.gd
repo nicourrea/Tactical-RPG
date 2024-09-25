@@ -4,7 +4,8 @@ extends Node
 var map: TileMapLayer
 
 # animations to give the characters
-@export var frames: SpriteFrames
+@export var bluedude: SpriteFrames
+@export var redguy: SpriteFrames
 
 # number of characters we want
 @export var amt_characters: int
@@ -32,14 +33,17 @@ func _ready() -> void:
 	# spawn in the number of characters we want
 	for i in range(amt_characters):
 		# load character data
-		var character_data: CharacterData = CharacterData.new(frames)
-		var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-		add_child(c)
 		
 		# split into teams
 		if i % 2 == 0:
+			var character_data: CharacterData = CharacterData.new(bluedude)
+			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(c)
 			player_force.append(c)
 		else:
+			var character_data: CharacterData = CharacterData.new(redguy)
+			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(c)
 			enemy_force.append(c)
 	
 	self.map = %map_01
