@@ -70,7 +70,7 @@ func _input(event: InputEvent) -> void:
 			var clicked_character_ = self.check_character_clicked_(event.global_position)
 			
 			if clicked_character_ != null:
-				if clicked_character_ in active_force:
+				if is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
@@ -97,13 +97,23 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 func end_character_turn() -> void:
 	# temp implementation of end_character_turn
 	# for now when the characters ends it turn, the force ends it turn
+	selected_character_.spend_action()
 	set_selected_character_(null)
-	end_force_turn()
+	if not has_character_with_ap(active_force):
+		end_force_turn()
+	
+func has_character_with_ap(force) -> bool:
+	for c in force:
+		if c.get_action_points():
+			return true
+	return false
 	
 func end_force_turn() -> void:
 	# temp implementation of end_force_turn
 	# add end_turn() func when each force has ended their turn
 	print("ending force ", _index_of_active_force, "'s turn")
+	for c in active_force:
+		c.refresh_action_points()
 	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
 	
 func end_turn() -> void:
@@ -142,6 +152,17 @@ func get_character_force(character: Character) -> Array[Character]:
 	print("ERROR, character is not in a force")
 	return forces[0]
 
+func is_selectable(character_: Character) -> bool:
+	if character_ == null:
+		return false
+	
+	if character_ not in active_force:
+		return false
+		
+	if character_.get_action_points() == 0:
+		return false
+		
+	return true
 
 func set_selected_character_(character_: Character):
 	# sets the passed in character to the selected character then returns that selected character
