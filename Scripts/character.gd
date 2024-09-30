@@ -3,6 +3,7 @@ class_name Character
 
 var Frames = SpriteFrames
 var _action_points: int
+var character_data: CharacterData
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,6 +34,7 @@ func get_action_points() -> int:
 # our own init
 func with_data(data: CharacterData) -> Character:
 	self.Frames = data.animations
+	character_data = data
 	return self
 
 # for the following functions, pass them down the the correct node
