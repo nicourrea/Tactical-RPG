@@ -1,7 +1,6 @@
-extends CharacterData
 class_name PlayerAttack 
 
-func ttack(attacker : CharacterData, target : CharacterData) -> void:
+static func attack(attacker : CharacterData, target : CharacterData) -> void:
 	target.hp -= 1
 
 	if target.hp < 0:
