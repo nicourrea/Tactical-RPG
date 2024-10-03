@@ -2,8 +2,8 @@ class_name CharacterData
 
 #stats
 var level: int
-var hp: int
-var max_hp: int
+var hp: int = 10
+var max_hp: int = 10
 var mp: int
 var strength: int
 var magic: int
@@ -27,6 +27,7 @@ var resistance_growth: float
 
 #animation stuff
 var animations: SpriteFrames
+var name: String = "tony"
 
 #setters
 func _init(animations: SpriteFrames) -> void:
