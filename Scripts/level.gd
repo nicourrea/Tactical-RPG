@@ -74,6 +74,7 @@ func _input(event: InputEvent) -> void:
 					set_selected_character_(clicked_character_)
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
+					PlayerAttack.attack(selected_character_, clicked_character_)
 					end_character_turn()
 			else:
 				# character was not clicked
