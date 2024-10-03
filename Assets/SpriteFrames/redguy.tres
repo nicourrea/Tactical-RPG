@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://dd10434pr0x32"]
+
+[ext_resource type="Texture2D" uid="uid://dvqct341d6r1u" path="res://Assets/Sprites/Characters/generic_red.png" id="1_y0vpj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmctn"]
+atlas = ExtResource("1_y0vpj")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rxuy"]
+atlas = ExtResource("1_y0vpj")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhhyk"]
+atlas = ExtResource("1_y0vpj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep16t"]
+atlas = ExtResource("1_y0vpj")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmctn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rxuy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhhyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ep16t")
+}],
+"loop": true,
+"name": &"selected",
+"speed": 5.0
+}]
