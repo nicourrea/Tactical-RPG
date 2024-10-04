@@ -1,9 +1,30 @@
-[gd_scene load_steps=3 format=3 uid="uid://bb2c7v0qkmsqy"]
+[gd_scene load_steps=7 format=3 uid="uid://bb2c7v0qkmsqy"]
 
 [ext_resource type="Script" path="res://Scripts/character.gd" id="1_cf0hi"]
 [ext_resource type="PackedScene" uid="uid://dv4nakdm3nhmt" path="res://Scenes/Characters/tony.tscn" id="2_rqwtu"]
+
+[sub_resource type="Gradient" id="Gradient_mea1q"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q3j2i"]
+gradient = SubResource("Gradient_mea1q")
+
+[sub_resource type="Gradient" id="Gradient_b80ud"]
+colors = PackedColorArray(0.933257, 0.000634075, 0.000346541, 1, 0.780687, 5.92971e-05, 3.25364e-05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_us7qd"]
+gradient = SubResource("Gradient_b80ud")
 
 [node name="character" type="Node2D"]
 script = ExtResource("1_cf0hi")
 
 [node name="tony" parent="." instance=ExtResource("2_rqwtu")]
+
+[node name="hpbar" type="TextureProgressBar" parent="."]
+offset_left = -15.0
+offset_top = 11.0
+offset_right = 15.0
+offset_bottom = 15.0
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_q3j2i")
+texture_progress = SubResource("GradientTexture2D_us7qd")
