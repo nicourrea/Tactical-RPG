@@ -9,6 +9,8 @@ var map: TileMapLayer
 
 # number of characters we want
 @export var amt_characters: int
+@onready var selection_area: Node2D = $Services/SelectionArea
+
 
 
 # Stores the currently selected character, null if no character is selected
@@ -18,6 +20,8 @@ var _index_of_active_force: int = 0
 var active_force: Array[Character] :
 	get:
 		return forces[_index_of_active_force]
+
+var active_selector_ = null
 
 
 
@@ -57,6 +61,8 @@ func _ready() -> void:
 			x += 32
 		x = 0
 		y += 64
+		
+	move_tiles(forces[0][0])
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -66,6 +72,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			# click event
+			if active_selector_ != null:
+				active_selector_.get_tile_from_click(event.global_position)
+				active_selector_ = null
+				return
 			# check to see if any characters got clicked, then store it in clicked_character_
 			var clicked_character_ = self.check_character_clicked_(event.global_position)
 			
@@ -128,12 +138,18 @@ func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i
 	
 	# get index of the cell clicked
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
+	move_character_to_tile(character, clicked_cell_index)
 	
+
+func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
 	# get global position of the point we want to move to
-	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(clicked_cell_index)
-	if(self.map.get_cell_tile_data(clicked_cell_index).get_custom_data("Walkable")):
+	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(tile_index)
+	if(self.map.get_cell_tile_data(tile_index).get_custom_data("Walkable")):
+		character.move_to_tile(tile_index)
 		# move the character to that position
 		move_character(character, global_center_tile_pose)
+		
+
 	
 func can_attack_selected(character_: Character) -> bool:
 	# a character is allowed to attack another character if they are apart of two different forces
@@ -177,6 +193,9 @@ func set_selected_character_(character_: Character):
 		return selected_character_  # selected_character_ is always null here
 		
 	if character_ == selected_character_:
+		# todo remove next 2 lines
+		load_move_selector(character_)
+		return
 		# unselect character and set to null, selected_character_ cant be null here
 		if selected_character_ != null:
 			selected_character_.unselect()
@@ -195,6 +214,29 @@ func move_character(character: Character, xy: Vector2i) -> void:
 	# move the passed character to the x and y coordinate, global_coordinate
 	character.position.x = xy.x
 	character.position.y = xy.y
+
+var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
+
+func move_tiles(character: Character):
+	# stand in function for flood fill navigation
+	var all_tiles: Array[Vector2i]
+	var character_x = character.get_current_tile().x
+	var character_y = character.get_current_tile().y
+	for valid_tile in valid_tiles:
+		var absolute_tile = Vector2i(valid_tile[0] + character.get_current_tile().x, valid_tile[1] + character.get_current_tile().y)
+		var target_tile = self.map.get_cell_tile_data(absolute_tile)
+		if(self.map.get_cell_tile_data(absolute_tile) != null):
+			if(target_tile.get_custom_data("Walkable")):
+				all_tiles.append(absolute_tile)
+	return all_tiles
+
+func get_character_move_callback(character: Character) -> Callable:
+	var character_move_function: Callable = func move_this_character(x):
+		move_character_to_tile(character, x)
+	return character_move_function
 	
-	
+func load_move_selector(character: Character):
+	selection_area.load_tile_selector(get_character_move_callback(character), move_tiles(character))
+	active_selector_ = selection_area
+		
 	

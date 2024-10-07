@@ -3,10 +3,10 @@ extends Node2D
 @onready var background: TileMapLayer = $background
 var selected_cells: Array[Vector2i]
 var active_callback: Callable = Callable()
-var DEBUG := true
+var DEBUG := false
 func hello(arg: Vector2i):
 	print('hello')
-	
+
 func _ready():
 	if DEBUG:
 		load_tile_selector(hello, [Vector2i(5, 5)])
@@ -66,7 +66,6 @@ func clear_all_cells() -> void:
 func display_cells(cells: Array[Vector2i]):
 	# display the background and border for the selection window
 	print("displaying cells ", cells)
-	
 	# the outline uses 16x16 so we will to convert the background cells, which is 32x32
 	var outline_cells: Array[Vector2i]
 	for cell in cells:
@@ -87,6 +86,7 @@ func expand_point(cell: Vector2i) -> Array[Vector2i]:
 	var x = cell.x * 2
 	var y = cell.y * 2
 	return [Vector2i(x, y), Vector2i(x + 1, y), Vector2i(x, y+1), Vector2i(x + 1, y+1)]
+	
 
 # shows the outline tiles on screen
 func display_outline(cells: Array[Vector2i]):
