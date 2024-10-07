@@ -80,7 +80,9 @@ func _input(event: InputEvent) -> void:
 			var clicked_character_ = self.check_character_clicked_(event.global_position)
 			
 			if clicked_character_ != null:
-				if is_selectable(clicked_character_):
+				if clicked_character_ == selected_character_:
+					start_move_action(clicked_character_)
+				elif is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
@@ -90,8 +92,9 @@ func _input(event: InputEvent) -> void:
 				# character was not clicked
 				if self.selected_character_ != null:
 					# move selected character
-					move_character_to_clicked_tile(self.selected_character_, event.position)
-					end_character_turn()
+					pass
+					#move_character_to_clicked_tile(self.selected_character_, event.position)
+					#end_character_turn()
 				else:
 					# a tile was clicked, but no character is currently selected
 					pass
@@ -148,6 +151,7 @@ func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
 		character.move_to_tile(tile_index)
 		# move the character to that position
 		move_character(character, global_center_tile_pose)
+
 		
 
 	
@@ -194,7 +198,7 @@ func set_selected_character_(character_: Character):
 		
 	if character_ == selected_character_:
 		# todo remove next 2 lines
-		load_move_selector(character_)
+		assert(false)
 		return
 		# unselect character and set to null, selected_character_ cant be null here
 		if selected_character_ != null:
@@ -215,6 +219,11 @@ func move_character(character: Character, xy: Vector2i) -> void:
 	character.position.x = xy.x
 	character.position.y = xy.y
 
+
+func start_move_action(character: Character) -> void:
+	load_move_selector(character)
+
+	
 var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
 
 func move_tiles(character: Character):
@@ -228,11 +237,16 @@ func move_tiles(character: Character):
 		if(self.map.get_cell_tile_data(absolute_tile) != null):
 			if(target_tile.get_custom_data("Walkable")):
 				all_tiles.append(absolute_tile)
+	# remove cells that contain players
+	for force in forces:
+		for c in force:
+			all_tiles.erase(c.get_current_tile())
 	return all_tiles
 
 func get_character_move_callback(character: Character) -> Callable:
 	var character_move_function: Callable = func move_this_character(x):
 		move_character_to_tile(character, x)
+		end_character_turn()
 	return character_move_function
 	
 func load_move_selector(character: Character):
