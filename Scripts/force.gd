@@ -29,11 +29,11 @@ func has_character(c: Character) -> bool:
 # If there is a Character in the force with unspent points, return true
 func has_character_with_ap() -> bool:
 	for c in _characters:
-		if c._action_points > 0
+		if c.get_action_points() > 0
 			return true
 	return false
 	
 # Sets every Character's AP to 1
 func refresh_action_points() -> void:
 	for c in _characters:
-		c._action_points = 1
+		c.refresh_action_points()
