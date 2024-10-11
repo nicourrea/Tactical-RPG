@@ -1,10 +1,10 @@
 class_name Force
 
 # Properties
-var _characters: Array[Character] = []	# an array of Character objects
-var name: String	# name of the force
+var _characters: Array[Character] # an array of Character objects
+var name: String # name of the force
 
-_init(n: String, c: Array[Character]) -> void:
+func _init(n: String, c: Array[Character]) -> void:
 	name = n
 	_characters = c	#shallow copy, references Character objects directly
 	
@@ -29,7 +29,7 @@ func has_character(c: Character) -> bool:
 # If there is a Character in the force with unspent points, return true
 func has_character_with_ap() -> bool:
 	for c in _characters:
-		if c.get_action_points() > 0
+		if c.get_action_points() > 0:
 			return true
 	return false
 	

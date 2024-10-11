@@ -8,10 +8,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func get_icell_from_global_coordinate(xy_coord: Vector2i) -> Vector2i:
 	# returns the index of the tile that overlaps the passed in point
 	# use this to get the index of the tile that is clicked
