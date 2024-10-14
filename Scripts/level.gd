@@ -11,8 +11,7 @@ var map: TileMapLayer
 @export var amt_characters: int
 @onready var selection_area: Node2D = $Services/SelectionArea
 
-var map_services = MapServices.
-var other_map = MapServices.new()
+var map_services = MapService.new()
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -29,7 +28,6 @@ var active_selector_ = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print(map_services)
-	print(other_map)
 	
 	self.selected_character_ = null
 	
@@ -255,7 +253,9 @@ func get_character_move_callback(character: Character) -> Callable:
 	
 func load_move_selector(character: Character):
 	# activate the tile selector
-	selection_area.load_tile_selector(get_character_move_callback(character), move_tiles(character))
+	load_tile_selector(move_tiles(character), get_character_move_callback(character))
+	
+func load_tile_selector(tiles: Array[Vector2i], action_callback: Callable):
+	selection_area.load_tile_selector(tiles, action_callback)
 	active_selector_ = selection_area
-		
 	

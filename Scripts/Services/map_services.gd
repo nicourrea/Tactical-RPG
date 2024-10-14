@@ -1,4 +1,4 @@
-
+class_name MapService
 
 var _level_node: Node
 
