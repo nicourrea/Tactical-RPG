@@ -11,7 +11,6 @@ var map: TileMapLayer
 @export var amt_characters: int
 @onready var selection_area: Node2D = $Services/SelectionArea
 
-var map_services = MapService.new()
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -27,7 +26,7 @@ var active_selector_ = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print(map_services)
+	print(MapServices)
 	
 	self.selected_character_ = null
 	
@@ -64,7 +63,7 @@ func _ready() -> void:
 		y += 64
 		
 	move_tiles(forces[0][0])
-	map_services.load_level_node(self)
+	MapServices.load_level_node(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -89,7 +88,7 @@ func _input(event: InputEvent) -> void:
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
 					PlayerAttack.attack(selected_character_, clicked_character_)
-					end_character_turn()
+					end_character_turn(selected_character_)
 			else:
 				# character was not clicked
 				if self.selected_character_ != null:
@@ -110,10 +109,10 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 				return c
 	return null
 	
-func end_character_turn() -> void:
+func end_character_turn(character: Character) -> void:
 	# temp implementation of end_character_turn
 	# for now when the characters ends it turn, the force ends it turn
-	selected_character_.spend_action()
+	character.spend_action()
 	set_selected_character_(null)
 	if not has_character_with_ap(active_force):
 		end_force_turn()
@@ -225,7 +224,7 @@ func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
 
 var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
 
-func move_tiles(character: Character):
+func move_tiles(character: Character) -> Array[Vector2i]:
 	# stand in function for flood fill navigation
 	var all_tiles: Array[Vector2i]
 	var character_x = character.get_current_tile().x
@@ -248,7 +247,7 @@ func get_character_move_callback(character: Character) -> Callable:
 	# with just the clicked tile index
 	var character_move_function: Callable = func move_this_character(x):
 		move_character_to_tile(character, x)
-		end_character_turn()
+		end_character_turn(character)
 	return character_move_function
 	
 func load_move_selector(character: Character):

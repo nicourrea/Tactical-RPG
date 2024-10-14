@@ -65,6 +65,7 @@ func _clear_all_cells() -> void:
 	background.clear()
 	outline.clear()
 
+
 # add cells the the selection tiles and show them on the screen
 func _display_cells(cells: Array[Vector2i]):
 	# display the background and border for the selection window
