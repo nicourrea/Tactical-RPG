@@ -4,12 +4,13 @@ extends Node2D
 var selected_cells: Array[Vector2i]
 var active_callback: Callable = Callable()
 var DEBUG := false
+
 func hello(arg: Vector2i):
-	print('hello')
+	print('hello  ', arg)
 
 func _ready():
 	if DEBUG:
-		load_tile_selector(hello, [Vector2i(5, 5)])
+		load_tile_selector(hello, [Vector2i(5, 5), Vector2i(5, 6)])
 	else:
 		set_process_input(false)
 

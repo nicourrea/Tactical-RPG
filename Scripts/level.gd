@@ -146,18 +146,7 @@ func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i
 	# get index of the cell clicked
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
 	move_character_to_tile(character, clicked_cell_index)
-	
-
-func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
-	# get global position of the point we want to move to
-	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(tile_index)
-	if(self.map.get_cell_tile_data(tile_index).get_custom_data("Walkable")):
-		character.move_to_tile(tile_index)
-		# move the character to that position
-		move_character(character, global_center_tile_pose)
-
-		
-
+			
 	
 func can_attack_selected(character_: Character) -> bool:
 	# a character is allowed to attack another character if they are apart of two different forces
@@ -227,7 +216,15 @@ func move_character(character: Character, xy: Vector2i) -> void:
 func start_move_action(character: Character) -> void:
 	load_move_selector(character)
 
-	
+
+func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
+	# get global position of the point we want to move to
+	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(tile_index)
+	if(self.map.get_cell_tile_data(tile_index).get_custom_data("Walkable")):
+		character.move_to_tile(tile_index)
+		# move the character to that position
+		move_character(character, global_center_tile_pose)
+
 var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
 
 func move_tiles(character: Character):
@@ -248,12 +245,16 @@ func move_tiles(character: Character):
 	return all_tiles
 
 func get_character_move_callback(character: Character) -> Callable:
+	# wrapper class for making the move function have the character already passed in
+	# this is because the selector is going to call the move_character_to_tile
+	# with just the clicked tile index
 	var character_move_function: Callable = func move_this_character(x):
 		move_character_to_tile(character, x)
 		end_character_turn()
 	return character_move_function
 	
 func load_move_selector(character: Character):
+	# activate the tile selector
 	selection_area.load_tile_selector(get_character_move_callback(character), move_tiles(character))
 	active_selector_ = selection_area
 		
