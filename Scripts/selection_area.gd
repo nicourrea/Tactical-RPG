@@ -30,7 +30,7 @@ func is_active() -> bool:
 
 # arms the selectors with the valid list of of tiles, and callback to call if 
 # get_tile_from_click is called with a valid click
-func load_tile_selector(valid_tile_list: Array[Vector2i], callback: Callable, in_range_tiles: Array[Vector2i] = [] ):
+func load_tile_selector(valid_tile_list: Array[Vector2i], callback: Callable, _in_range_tiles: Array[Vector2i] = [] ):
 	# in_range_tiles is not actually used for the tile selector, 
 	# its in here to have the same signuture as the character selector, which does uses it
 	# shouldnt be called if there is already an active callback

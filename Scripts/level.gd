@@ -65,9 +65,6 @@ func _ready() -> void:
 	move_tiles(forces[0][0])
 	MapServices.load_level_node(self)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -189,7 +186,7 @@ func set_selected_character_(character_: Character):
 	if character_ == selected_character_:
 		# todo remove next 2 lines
 		assert(false)
-		return
+
 		# unselect character and set to null, selected_character_ cant be null here
 		if selected_character_ != null:
 			selected_character_.unselect()
@@ -230,7 +227,7 @@ func move_tiles(character: Character) -> Array[Vector2i]:
 	var character_x = character.get_current_tile().x
 	var character_y = character.get_current_tile().y
 	for valid_tile in valid_tiles:
-		var absolute_tile = Vector2i(valid_tile[0] + character.get_current_tile().x, valid_tile[1] + character.get_current_tile().y)
+		var absolute_tile = Vector2i(valid_tile[0] + character_x, valid_tile[1] + character_y)
 		var target_tile = self.map.get_cell_tile_data(absolute_tile)
 		if(self.map.get_cell_tile_data(absolute_tile) != null):
 			if(target_tile.get_custom_data("Walkable")):

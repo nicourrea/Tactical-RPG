@@ -11,8 +11,8 @@ func get_tiles_in_range(character: Character) -> Array[Vector2i]:
 	return _level_node.move_tiles(character)
 	
 func end_characters_action(character: Character) -> void:
-	return _level_node.end_character_turn(character)
+	_level_node.end_character_turn(character)
 	
 func move_character_to_tile(character: Character, tile_index: Vector2i):
-	return _level_node.move_character_to_tile(character, tile_index)
+	_level_node.move_character_to_tile(character, tile_index)
 	
