@@ -30,7 +30,7 @@ var animations: SpriteFrames
 var name: String = "tony"
 
 #setters
-func _init(animations: SpriteFrames) -> void:
-	self.animations = animations
+func _init(animations_2d: SpriteFrames) -> void:
+	self.animations = animations_2d
 
 	
