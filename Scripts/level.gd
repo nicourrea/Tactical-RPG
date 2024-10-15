@@ -14,9 +14,9 @@ var map: TileMapLayer
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
-var forces: Array[Array]
+var forces: Array[Force]
 var _index_of_active_force: int = 0
-var active_force: Array[Character] :
+var active_force: Force :
 	get:
 		return forces[_index_of_active_force]
 
@@ -30,8 +30,8 @@ func _ready() -> void:
 	
 	self.selected_character_ = null
 	
-	var player_force: Array[Character]
-	var enemy_force: Array[Character]
+	var player_force: Force = Force.new("Player")
+	var enemy_force: Force = Force.new("Enemy")
 	forces = [player_force, enemy_force]
 	
 	# spawn in the number of characters we want
@@ -43,12 +43,12 @@ func _ready() -> void:
 			var character_data: CharacterData = CharacterData.new(bluedude)
 			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(c)
-			player_force.append(c)
+			player_force.add_character(c)
 		else:
 			var character_data: CharacterData = CharacterData.new(redguy)
 			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(c)
-			enemy_force.append(c)
+			enemy_force.add_character(c)
 	
 	self.map = %map_01
   	# give starting positions to the characters
@@ -56,13 +56,12 @@ func _ready() -> void:
 	var y: int = 0
 	
 	for f in forces:
-		for c in f:
+		for c in f.get_characters():
 			self.move_character_to_clicked_tile(c, Vector2i(100+y, 100+x))
 			x += 32
 		x = 0
 		y += 64
 		
-	move_tiles(forces[0][0])
 	MapServices.load_level_node(self)
 
 
@@ -101,7 +100,7 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 	# returns the character that was clicked
 	# returns null if no character is clicked
 	for f in forces:
-		for c in f:
+		for c in f.get_characters():
 			if(c.global_point_in_hitbox(global_pose)):
 				return c
 	return null
@@ -111,7 +110,7 @@ func end_character_turn(character: Character) -> void:
 	# for now when the characters ends it turn, the force ends it turn
 	character.spend_action()
 	set_selected_character_(null)
-	if not has_character_with_ap(active_force):
+	if not active_force.has_character_with_ap():
 		end_force_turn()
 	
 func has_character_with_ap(force) -> bool:
@@ -124,8 +123,7 @@ func end_force_turn() -> void:
 	# temp implementation of end_force_turn
 	# add end_turn() func when each force has ended their turn
 	print("ending force ", _index_of_active_force, "'s turn")
-	for c in active_force:
-		c.refresh_action_points()
+	active_force.refresh_action_points()
 	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
 	
 func end_turn() -> void:
@@ -152,10 +150,10 @@ func can_attack_selected(character_: Character) -> bool:
 	return true
 		
 	
-func get_character_force(character: Character) -> Array[Character]:
+func get_character_force(character: Character) -> Force:
 	# returns the force the character is part of
 	for f in forces:
-		if character in f:
+		if f.has_character(character):
 			return f
 	print("ERROR, character is not in a force")
 	return forces[0]
@@ -164,7 +162,7 @@ func is_selectable(character_: Character) -> bool:
 	if character_ == null:
 		return false
 	
-	if character_ not in active_force:
+	if not active_force.has_character(character_):
 		return false
 		
 	if character_.get_action_points() == 0:
@@ -234,7 +232,7 @@ func move_tiles(character: Character) -> Array[Vector2i]:
 				all_tiles.append(absolute_tile)
 	# remove cells that contain players
 	for force in forces:
-		for c in force:
+		for c in force.get_characters():
 			all_tiles.erase(c.get_current_tile())
 	return all_tiles
 

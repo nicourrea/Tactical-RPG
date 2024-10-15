@@ -4,7 +4,7 @@ class_name Force
 var _characters: Array[Character] # an array of Character objects
 var name: String # name of the force
 
-func _init(n: String, c: Array[Character]) -> void:
+func _init(n: String, c: Array[Character] = []) -> void:
 	name = n
 	_characters = c	#shallow copy, references Character objects directly
 	
@@ -37,3 +37,6 @@ func has_character_with_ap() -> bool:
 func refresh_action_points() -> void:
 	for c in _characters:
 		c.refresh_action_points()
+		
+func get_characters() -> Array[Character]:
+	return _characters
