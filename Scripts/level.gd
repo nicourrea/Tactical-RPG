@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 # var characters: Array[Character]
 var map: TileMapLayer
@@ -68,13 +68,14 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			var mouse_location: Vector2i = get_global_mouse_position()
 			# click event
 			if active_selector_ != null:
-				active_selector_.get_tile_from_click(event.global_position)
+				active_selector_.get_tile_from_click(mouse_location)
 				active_selector_ = null
 				return
 			# check to see if any characters got clicked, then store it in clicked_character_
-			var clicked_character_ = self.check_character_clicked_(event.global_position)
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			
 			if clicked_character_ != null:
 				if clicked_character_ == selected_character_:
