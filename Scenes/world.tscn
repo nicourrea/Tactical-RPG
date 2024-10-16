@@ -1,12 +1,14 @@
-[gd_scene load_steps=11 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=13 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
+[ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
 [ext_resource type="SpriteFrames" uid="uid://dmp3h8xv5yvmk" path="res://Assets/SpriteFrames/bluedude.tres" id="2_aq8vk"]
 [ext_resource type="Texture2D" uid="uid://d2ns6bhemwe0c" path="res://Assets/Sprites/wall.png" id="2_lpk40"]
 [ext_resource type="Texture2D" uid="uid://cbumy6h866nfo" path="res://Assets/Sprites/grass.png" id="2_lvrni"]
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="3_f1m6t"]
 [ext_resource type="SpriteFrames" uid="uid://dd10434pr0x32" path="res://Assets/SpriteFrames/redguy.tres" id="3_otuv6"]
 [ext_resource type="PackedScene" uid="uid://bkenr7s82bs40" path="res://Scenes/gui/selection_area.tscn" id="7_jsvem"]
+[ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="8_j6rs6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rm6sq"]
 texture = ExtResource("2_lpk40")
@@ -27,8 +29,9 @@ sources/1 = SubResource("TileSetAtlasSource_4wpyo")
 sources/0 = SubResource("TileSetAtlasSource_rm6sq")
 
 [node name="world" type="Node2D"]
+script = ExtResource("1_m48q8")
 
-[node name="level" type="Node" parent="."]
+[node name="level" type="Node2D" parent="."]
 script = ExtResource("1_36f6b")
 bluedude = ExtResource("2_aq8vk")
 redguy = ExtResource("3_otuv6")
@@ -46,3 +49,7 @@ script = ExtResource("3_f1m6t")
 [node name="Services" type="Node" parent="level"]
 
 [node name="SelectionArea" parent="level/Services" instance=ExtResource("7_jsvem")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("8_j6rs6")
