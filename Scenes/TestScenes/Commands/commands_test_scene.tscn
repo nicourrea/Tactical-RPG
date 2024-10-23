@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://jalx5k58xomb"]
+
+[ext_resource type="Script" path="res://Scenes/TestScenes/Commands/commands_test_scene.gd" id="1_yu732"]
+
+[node name="CommandsTestScene" type="Node2D"]
+script = ExtResource("1_yu732")
