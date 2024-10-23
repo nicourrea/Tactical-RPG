@@ -7,6 +7,8 @@ var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
 var _current_tile: Vector2i
 
+var _alive_flag: bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print(self.get_children())
@@ -14,7 +16,6 @@ func _ready() -> void:
 	_action_points = 1
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
-	
 	pass # Replace with function body.
 	
 func change_hp(add_amount: int):
@@ -42,6 +43,10 @@ func refresh_action_points() -> int:
 	
 func get_action_points() -> int:
 	return _action_points
+
+func set_action_points(amt: int) -> void:
+	_action_points = amt
+	activate()
 	
 func get_current_tile() -> Vector2i:
 	return Vector2i(_current_tile)
@@ -51,6 +56,12 @@ func move_to_tile(tile: Vector2i) -> void:
 	# doesnt actually move the character
 	# suggestion, give sington access to the map, or services for moving
 	_current_tile = tile
+	
+func is_alive() -> bool:
+	return _alive_flag
+
+func get_hp() -> int:
+	return character_data.hp
 
 # for what ever reason, calling Character.new() does not load children that are also scenes
 # the load(...) still works however. We cant pass arguements to the load, so we are stuck to make

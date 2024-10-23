@@ -43,6 +43,7 @@ func perform_action(target: Variant) -> void:
 	_perform_sub_action(target)
 	remaining_charges -= 1
 	remaining_cooldown = turn_cooldown
+	_character.set_action_points(_character.get_action_points() - ap_cost)
 	MapServices.end_characters_action(_character)
 	
 
