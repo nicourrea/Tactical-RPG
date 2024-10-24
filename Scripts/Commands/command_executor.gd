@@ -2,6 +2,16 @@ class_name CommandExecutor
 
 var _cmd_string: CommandString = CommandString.new()
 
+func exec_command_queue(cmds: CommandQueue) -> void:
+	# Executes the passed in commands, once each command has been executed
+	# add a Checkpoint Command to indicate a spot to undo/redo to
+	# we do not want to undo half way between an action
+	_cmd_string.flush_unbounded_commands()
+	while cmds.remaining_commands():
+		exec_command(cmds.get_next_command_())
+	exec_command(CheckpointCommand.new())
+		
+
 func exec_command(cmd: Command):
 	# execute single command if valid
 	# any commands that is caused by the execution of the commands
@@ -18,12 +28,7 @@ func exec_command(cmd: Command):
 		exec_command(resolve_cmds.get_next_command_())
 		
 
-func exec_command_queue(cmds: CommandQueue) -> void:
-	_cmd_string.flush_unbounded_commands()
-	while cmds.remaining_commands():
-		exec_command(cmds.get_next_command_())
-	exec_command(CheckpointCommand.new())
-		
+
 func _undo_command() -> bool:
 	var last_command: Command = _cmd_string.step_back_()
 	if last_command == null:

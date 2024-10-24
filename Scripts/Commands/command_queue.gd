@@ -3,9 +3,9 @@ class_name CommandQueue
 var _queue: Array[Command] = []
 
 # unused for lazy implementation of queue
-var _first_index = 0
-var _last_index: = 0
-var _size = 0
+#var _first_index = 0
+#var _last_index: = 0
+#var _size = 0
 
 # number of elements in the array
 var _count = 0
