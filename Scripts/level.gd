@@ -78,24 +78,14 @@ func _input(event: InputEvent) -> void:
 			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			
 			if clicked_character_ != null:
-				if clicked_character_ == selected_character_:
-					start_move_action(clicked_character_)
-				elif is_selectable(clicked_character_):
+				if is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
-				elif can_attack_selected(clicked_character_):
-					print("character ", clicked_character_, " attacks ", selected_character_)
-					PlayerAttack.attack(selected_character_, clicked_character_)
-					end_character_turn(selected_character_)
-			else:
-				# character was not clicked
-				if self.selected_character_ != null:
-					# move selected character
-					pass
-					#move_character_to_clicked_tile(self.selected_character_, event.position)
-					#end_character_turn()
-				else:
-					# a tile was clicked, but no character is currently selected
-					pass
+	elif event.is_action_pressed("basic_move") and selected_character_ != null and active_selector_ == null:
+		print("load Move action")
+		start_move_action(selected_character_)
+	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
+		print("load attack action")
+
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
 	# returns the character that was clicked
@@ -183,8 +173,6 @@ func set_selected_character_(character_: Character):
 		return selected_character_  # selected_character_ is always null here
 		
 	if character_ == selected_character_:
-		# todo remove next 2 lines
-		assert(false)
 
 		# unselect character and set to null, selected_character_ cant be null here
 		if selected_character_ != null:
