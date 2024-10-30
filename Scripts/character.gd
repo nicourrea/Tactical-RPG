@@ -16,12 +16,23 @@ func _ready() -> void:
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
 	var move_action = MoveAction.new(self)
+	var basic_attack = AttackAction.new(self)
 	action_list.append(move_action)
-	pass # Replace with function body.
+	action_list.append(basic_attack)
+	pass 
 
 func start_move_action():
 	action_list[0].activate()
-	
+
+func start_basic_attack_action():
+	action_list[1].activate()
+
+func calculate_damage(target_character: Character):
+	# return the amount of damage an attack will do agaisnt a character
+	# todo overhaul by adding a strike class
+	# todo take into account targets defense
+	return 1
+
 func change_hp(add_amount: int):
 	character_data.hp += add_amount
 	if character_data.hp > character_data.max_hp:

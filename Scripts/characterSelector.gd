@@ -42,7 +42,7 @@ func _ready():
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			get_character_from_click(event.global_position)
+			process_click(event.global_position)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
 			cancel_selector()
 
@@ -56,7 +56,7 @@ func load_character_selector(valid_list: Array[Character], callback: Callable, i
 	active_callback = callback
 
 # Detect click on characters and invoke the callback if clicked on valid character
-func get_character_from_click(click_location: Vector2):
+func process_click(click_location: Vector2):
 	if not is_active():
 		print("Character selector is not active. Cannot select characters.")
 		return false  
@@ -88,7 +88,7 @@ func is_active() -> bool:
 # Display character highlights for valid and in-range characters
 func _display_characters(valid_chars: Array[Character]):
 	for character in valid_chars:
-		character.modulate = Color(1, 1, 1, 1)  # Normal highlight for valid characters
+		character.highlight_for_targeting()
 
 # remove all of the selection tiles
 func _clear_all_cells() -> void:
