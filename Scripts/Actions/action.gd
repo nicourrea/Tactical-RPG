@@ -23,6 +23,9 @@ func _init(character: Character) -> void:
 	if limited_uses:
 		remaining_charges = max_charges
 
+func activate() -> void:
+	assert(can_be_used())
+	load_target_selector()
 
 func get_valid_targets() -> Array[Variant]:
 	# return array of valid targets. ONe of the targets from this list will be passed int0
@@ -43,6 +46,7 @@ func perform_action(target: Variant) -> void:
 	_perform_sub_action(target)
 	remaining_charges -= 1
 	remaining_cooldown = turn_cooldown
+	_character.spend_action_points(ap_cost)
 	MapServices.end_characters_action(_character)
 	
 

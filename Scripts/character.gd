@@ -6,6 +6,7 @@ var _action_points: int
 var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
 var _current_tile: Vector2i
+var action_list: Array[Action]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,8 +15,12 @@ func _ready() -> void:
 	_action_points = 1
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
-	
+	var move_action = MoveAction.new(self)
+	action_list.append(move_action)
 	pass # Replace with function body.
+
+func start_move_action():
+	action_list[0].activate()
 	
 func change_hp(add_amount: int):
 	character_data.hp += add_amount
@@ -29,6 +34,13 @@ func change_hp(add_amount: int):
 func spend_action() -> int:
 	# take one action point
 	_action_points -= 1
+	if _action_points < 0:
+		print("ERROR action was spent when it should have been illegal, current action points ", _action_points)
+	activate()
+	return _action_points
+
+func spend_action_points(spend_amount: int) -> int:
+	_action_points -= spend_amount
 	if _action_points < 0:
 		print("ERROR action was spent when it should have been illegal, current action points ", _action_points)
 	activate()

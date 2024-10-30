@@ -82,7 +82,7 @@ func _input(event: InputEvent) -> void:
 					set_selected_character_(clicked_character_)
 	elif event.is_action_pressed("basic_move") and selected_character_ != null and active_selector_ == null:
 		print("load Move action")
-		start_move_action(selected_character_)
+		selected_character_.start_move_action()
 	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
 		print("load attack action")
 

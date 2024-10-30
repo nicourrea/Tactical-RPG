@@ -19,3 +19,5 @@ func end_characters_action(character: Character) -> void:
 func move_character_to_tile(character: Character, tile_index: Vector2i):
 	_level_node.move_character_to_tile(character, tile_index)
 	
+func get_valid_tiles_for_character(character: Character) -> Array[Vector2i]:
+	return _level_node.move_tiles(character)
