@@ -1,10 +1,7 @@
 extends Node
 
-# Preload class
-var Item = preload("res://Scripts/item.gd")  
-
 # Create list
-var items: Array
+var items: Array[Item]
 
 func _ready() -> void:
 	# Initialize
@@ -43,4 +40,3 @@ func print_inventory() -> void:
 	print("Inventory contains:")
 	for item in items:
 		print(item.get_item_details())
-
