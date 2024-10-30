@@ -6,6 +6,7 @@ var _action_points: int
 var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
 var _current_tile: Vector2i
+var action_list: Array[Action]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,9 +15,24 @@ func _ready() -> void:
 	_action_points = 1
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
-	
-	pass # Replace with function body.
-	
+	var move_action = MoveAction.new(self)
+	var basic_attack = AttackAction.new(self)
+	action_list.append(move_action)
+	action_list.append(basic_attack)
+	pass 
+
+func start_move_action():
+	action_list[0].activate()
+
+func start_basic_attack_action():
+	action_list[1].activate()
+
+func calculate_damage(target_character: Character):
+	# return the amount of damage an attack will do agaisnt a character
+	# todo overhaul by adding a strike class
+	# todo take into account targets defense
+	return 1
+
 func change_hp(add_amount: int):
 	character_data.hp += add_amount
 	if character_data.hp > character_data.max_hp:
@@ -29,6 +45,13 @@ func change_hp(add_amount: int):
 func spend_action() -> int:
 	# take one action point
 	_action_points -= 1
+	if _action_points < 0:
+		print("ERROR action was spent when it should have been illegal, current action points ", _action_points)
+	activate()
+	return _action_points
+
+func spend_action_points(spend_amount: int) -> int:
+	_action_points -= spend_amount
 	if _action_points < 0:
 		print("ERROR action was spent when it should have been illegal, current action points ", _action_points)
 	activate()
@@ -66,6 +89,12 @@ func select():
 	
 func unselect():
 	self.get_node("tony").unselect()
+	
+func highlight_for_targeting():
+	self.get_node("tony").highlight_for_targeting()
+
+func unhighlight_for_targeting():
+	self.get_node("tony").unhighlight_for_targeting()
 
 func activate():
 	# call when changing action_points, when actions points is 0, darken the sprite to

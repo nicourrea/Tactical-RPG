@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://blgbdmvrdb6hd" path="res://Assets/Sprites/test.png" id="2_vrcya"]
 [ext_resource type="Texture2D" uid="uid://b7r5e3vcd2j0w" path="res://Assets/Sprites/blue_selection.png" id="3_cf1ok"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vrges"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_whfvk"]
 texture = ExtResource("2_vrcya")
 1:0/0 = 0
 1:0/0/terrain_set = 0
@@ -118,16 +118,16 @@ texture = ExtResource("2_vrcya")
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "selection_border 0"
 terrain_set_0/terrain_0/color = Color(0.678056, 0.179624, 0.0593606, 1)
-sources/2 = SubResource("TileSetAtlasSource_vrges")
+sources/2 = SubResource("TileSetAtlasSource_whfvk")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gfqtf"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6n02m"]
 texture = ExtResource("3_cf1ok")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_pxh4t"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_gfqtf")
+sources/0 = SubResource("TileSetAtlasSource_6n02m")
 
 [node name="SelectionArea" type="Node2D"]
 script = ExtResource("1_a1c0j")
