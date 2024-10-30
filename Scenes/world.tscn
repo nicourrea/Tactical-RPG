@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=14 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
@@ -9,6 +9,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dd10434pr0x32" path="res://Assets/SpriteFrames/redguy.tres" id="3_otuv6"]
 [ext_resource type="PackedScene" uid="uid://bkenr7s82bs40" path="res://Scenes/gui/selection_area.tscn" id="7_jsvem"]
 [ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="8_j6rs6"]
+[ext_resource type="PackedScene" uid="uid://dhrk8hkn0ow7x" path="res://Scenes/characterSelector.tscn" id="9_ju1ws"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rm6sq"]
 texture = ExtResource("2_lpk40")
@@ -49,6 +50,8 @@ script = ExtResource("3_f1m6t")
 [node name="Services" type="Node" parent="level"]
 
 [node name="SelectionArea" parent="level/Services" instance=ExtResource("7_jsvem")]
+
+[node name="CharacterSelector" parent="level/Services" instance=ExtResource("9_ju1ws")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
