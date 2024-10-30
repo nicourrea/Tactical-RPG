@@ -3,14 +3,11 @@ extends TileMapLayer
 var size_x = 32
 var size_y = 32
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func get_icell_from_global_coordinate(xy_coord: Vector2i) -> Vector2i:
 	# returns the index of the tile that overlaps the passed in point
@@ -24,3 +21,6 @@ func get_global_center_from_index(index2: Vector2i) -> Vector2i:
 	var x = index2.x
 	var y = index2.y
 	return to_global(Vector2i(x * size_x + size_x/2, y * size_y + size_y/2))
+	
+func map_dimensions() -> Rect2i:
+	return get_used_rect()

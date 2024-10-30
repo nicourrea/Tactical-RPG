@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0nt0x156pi03"]
+
+[ext_resource type="Script" path="res://character_gui.gd" id="1_qolht"]
+[ext_resource type="Texture2D" uid="uid://dr63whjwkl162" path="res://Assets/Sprites/CharacterInfoScreen.png" id="2_ayutx"]
+[ext_resource type="SpriteFrames" uid="uid://dmp3h8xv5yvmk" path="res://Assets/SpriteFrames/bluedude.tres" id="2_e8rtt"]
+[ext_resource type="PackedScene" uid="uid://dv4nakdm3nhmt" path="res://Scenes/Characters/tony.tscn" id="3_mts0c"]
+
+[node name="CharacterGui" type="Node2D"]
+script = ExtResource("1_qolht")
+bluedude = ExtResource("2_e8rtt")
+
+[node name="CharacterInfoScreen" type="Sprite2D" parent="."]
+position = Vector2(976, 304)
+texture = ExtResource("2_ayutx")
+
+[node name="tony" parent="CharacterInfoScreen" instance=ExtResource("3_mts0c")]
+position = Vector2(-8, -128)
+scale = Vector2(1.68001, 1.58836)
+
+[node name="Label" type="Label" parent="CharacterInfoScreen"]
+offset_left = -112.0
+offset_top = -64.0
+offset_right = -72.0
+offset_bottom = -41.0
+text = "HP"

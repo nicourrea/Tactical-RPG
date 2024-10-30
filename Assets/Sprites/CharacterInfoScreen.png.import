@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg6r0f6ds487m"
-path="res://.godot/imported/Tony.png-c1063ad0d58f2a967cff63dba898f834.ctex"
+uid="uid://dr63whjwkl162"
+path="res://.godot/imported/CharacterInfoScreen.png-fe76bd7f94e07e146fd35344f78152c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Tony.png"
-dest_files=["res://.godot/imported/Tony.png-c1063ad0d58f2a967cff63dba898f834.ctex"]
+source_file="res://Assets/Sprites/CharacterInfoScreen.png"
+dest_files=["res://.godot/imported/CharacterInfoScreen.png-fe76bd7f94e07e146fd35344f78152c6.ctex"]
 
 [params]
 

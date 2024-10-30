@@ -1,46 +1,54 @@
-extends Node
+extends Node2D
 
 # var characters: Array[Character]
 var map: TileMapLayer
 
 # animations to give the characters
-@export var frames: SpriteFrames
+@export var bluedude: SpriteFrames
+@export var redguy: SpriteFrames
 
 # number of characters we want
 @export var amt_characters: int
+@onready var selection_area: Node2D = $Services/SelectionArea
 
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
-var forces: Array[Array]
+var forces: Array[Force]
 var _index_of_active_force: int = 0
-var active_force: Array[Character] :
+var active_force: Force :
 	get:
 		return forces[_index_of_active_force]
+
+var active_selector_ = null
 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	print(MapServices)
 	
 	self.selected_character_ = null
 	
-	var player_force: Array[Character]
-	var enemy_force: Array[Character]
+	var player_force: Force = Force.new("Player")
+	var enemy_force: Force = Force.new("Enemy")
 	forces = [player_force, enemy_force]
 	
 	# spawn in the number of characters we want
 	for i in range(amt_characters):
 		# load character data
-		var character_data: CharacterData = CharacterData.new(frames)
-		var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-		add_child(c)
 		
 		# split into teams
 		if i % 2 == 0:
-			player_force.append(c)
+			var character_data: CharacterData = CharacterData.new(bluedude)
+			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(c)
+			player_force.add_character(c)
 		else:
-			enemy_force.append(c)
+			var character_data: CharacterData = CharacterData.new(redguy)
+			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(c)
+			enemy_force.add_character(c)
 	
 	self.map = %map_01
   	# give starting positions to the characters
@@ -48,35 +56,43 @@ func _ready() -> void:
 	var y: int = 0
 	
 	for f in forces:
-		for c in f:
+		for c in f.get_characters():
 			self.move_character_to_clicked_tile(c, Vector2i(100+y, 100+x))
 			x += 32
 		x = 0
 		y += 64
+		
+	MapServices.load_level_node(self)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			var mouse_location: Vector2i = get_global_mouse_position()
 			# click event
+			if active_selector_ != null:
+				active_selector_.get_tile_from_click(mouse_location)
+				active_selector_ = null
+				return
 			# check to see if any characters got clicked, then store it in clicked_character_
-			var clicked_character_ = self.check_character_clicked_(event.global_position)
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			
 			if clicked_character_ != null:
-				if clicked_character_ in active_force:
+				if clicked_character_ == selected_character_:
+					start_move_action(clicked_character_)
+				elif is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
 				elif can_attack_selected(clicked_character_):
 					print("character ", clicked_character_, " attacks ", selected_character_)
-					end_character_turn()
+					PlayerAttack.attack(selected_character_, clicked_character_)
+					end_character_turn(selected_character_)
 			else:
 				# character was not clicked
 				if self.selected_character_ != null:
 					# move selected character
-					move_character_to_clicked_tile(self.selected_character_, event.position)
-					end_character_turn()
+					pass
+					#move_character_to_clicked_tile(self.selected_character_, event.position)
+					#end_character_turn()
 				else:
 					# a tile was clicked, but no character is currently selected
 					pass
@@ -85,21 +101,30 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 	# returns the character that was clicked
 	# returns null if no character is clicked
 	for f in forces:
-		for c in f:
+		for c in f.get_characters():
 			if(c.global_point_in_hitbox(global_pose)):
 				return c
 	return null
 	
-func end_character_turn() -> void:
+func end_character_turn(character: Character) -> void:
 	# temp implementation of end_character_turn
 	# for now when the characters ends it turn, the force ends it turn
+	character.spend_action()
 	set_selected_character_(null)
-	end_force_turn()
+	if not active_force.has_character_with_ap():
+		end_force_turn()
+	
+func has_character_with_ap(force) -> bool:
+	for c in force:
+		if c.get_action_points():
+			return true
+	return false
 	
 func end_force_turn() -> void:
 	# temp implementation of end_force_turn
 	# add end_turn() func when each force has ended their turn
 	print("ending force ", _index_of_active_force, "'s turn")
+	active_force.refresh_action_points()
 	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
 	
 func end_turn() -> void:
@@ -113,12 +138,8 @@ func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i
 	
 	# get index of the cell clicked
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
-	
-	# get global position of the point we want to move to
-	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(clicked_cell_index)
-	if(self.map.get_cell_tile_data(clicked_cell_index).get_custom_data("Walkable")):
-		# move the character to that position
-		move_character(character, global_center_tile_pose)
+	move_character_to_tile(character, clicked_cell_index)
+			
 	
 func can_attack_selected(character_: Character) -> bool:
 	# a character is allowed to attack another character if they are apart of two different forces
@@ -130,14 +151,25 @@ func can_attack_selected(character_: Character) -> bool:
 	return true
 		
 	
-func get_character_force(character: Character) -> Array[Character]:
+func get_character_force(character: Character) -> Force:
 	# returns the force the character is part of
 	for f in forces:
-		if character in f:
+		if f.has_character(character):
 			return f
 	print("ERROR, character is not in a force")
 	return forces[0]
 
+func is_selectable(character_: Character) -> bool:
+	if character_ == null:
+		return false
+	
+	if not active_force.has_character(character_):
+		return false
+		
+	if character_.get_action_points() == 0:
+		return false
+		
+	return true
 
 func set_selected_character_(character_: Character):
 	# sets the passed in character to the selected character then returns that selected character
@@ -151,6 +183,9 @@ func set_selected_character_(character_: Character):
 		return selected_character_  # selected_character_ is always null here
 		
 	if character_ == selected_character_:
+		# todo remove next 2 lines
+		assert(false)
+
 		# unselect character and set to null, selected_character_ cant be null here
 		if selected_character_ != null:
 			selected_character_.unselect()
@@ -169,6 +204,53 @@ func move_character(character: Character, xy: Vector2i) -> void:
 	# move the passed character to the x and y coordinate, global_coordinate
 	character.position.x = xy.x
 	character.position.y = xy.y
+
+
+func start_move_action(character: Character) -> void:
+	load_move_selector(character)
+
+
+func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
+	# get global position of the point we want to move to
+	var global_center_tile_pose: Vector2i = self.map.get_global_center_from_index(tile_index)
+	if(self.map.get_cell_tile_data(tile_index).get_custom_data("Walkable")):
+		character.move_to_tile(tile_index)
+		# move the character to that position
+		move_character(character, global_center_tile_pose)
+
+var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
+
+func move_tiles(character: Character) -> Array[Vector2i]:
+	# stand in function for flood fill navigation
+	var all_tiles: Array[Vector2i]
+	var character_x = character.get_current_tile().x
+	var character_y = character.get_current_tile().y
+	for valid_tile in valid_tiles:
+		var absolute_tile = Vector2i(valid_tile[0] + character_x, valid_tile[1] + character_y)
+		var target_tile = self.map.get_cell_tile_data(absolute_tile)
+		if(self.map.get_cell_tile_data(absolute_tile) != null):
+			if(target_tile.get_custom_data("Walkable")):
+				all_tiles.append(absolute_tile)
+	# remove cells that contain players
+	for force in forces:
+		for c in force.get_characters():
+			all_tiles.erase(c.get_current_tile())
+	return all_tiles
+
+func get_character_move_callback(character: Character) -> Callable:
+	# wrapper class for making the move function have the character already passed in
+	# this is because the selector is going to call the move_character_to_tile
+	# with just the clicked tile index
+	var character_move_function: Callable = func move_this_character(x):
+		move_character_to_tile(character, x)
+		end_character_turn(character)
+	return character_move_function
 	
+func load_move_selector(character: Character):
+	# activate the tile selector
+	load_tile_selector(move_tiles(character), get_character_move_callback(character))
 	
+func load_tile_selector(tiles: Array[Vector2i], action_callback: Callable):
+	selection_area.load_tile_selector(tiles, action_callback)
+	active_selector_ = selection_area
 	
