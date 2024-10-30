@@ -23,6 +23,9 @@ func _init(character: Character) -> void:
 	if limited_uses:
 		remaining_charges = max_charges
 
+func activate() -> void:
+	assert(can_be_used())
+	load_target_selector()
 
 func get_valid_targets() -> Array[Variant]:
 	# return array of valid targets. ONe of the targets from this list will be passed int0
@@ -66,6 +69,6 @@ func can_be_used() -> bool:
 	if ap_cost > _character.get_action_points():
 		return false
 	if len(get_valid_targets()) == 0:
-		return false
+		return true
 	return true
 	

@@ -19,7 +19,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			print(selected_cells)
-			get_tile_from_click(event.global_position)
+			process_click(event.global_position)
 			pass
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
 			cancel_tile_selector()
@@ -39,7 +39,7 @@ func load_tile_selector(valid_tile_list: Array[Vector2i], callback: Callable, _i
 	active_callback = callback
 
 # The selector should be active, calls the active callback if valid tile was selected
-func get_tile_from_click(click_location: Vector2i) -> bool:
+func process_click(click_location: Vector2i) -> bool:
 	assert(is_active())
 	# use this to get the index of the tile that is clicked
 	var local_click_pose: Vector2i = background.to_local(click_location)
@@ -69,7 +69,7 @@ func _clear_all_cells() -> void:
 # add cells the the selection tiles and show them on the screen
 func _display_cells(cells: Array[Vector2i]):
 	# display the background and border for the selection window
-	print("displaying cells ", cells)
+	# print("displaying cells ", cells)
 	# the outline uses 16x16 so we will to convert the background cells, which is 32x32
 	var outline_cells: Array[Vector2i]
 	for cell in cells:
