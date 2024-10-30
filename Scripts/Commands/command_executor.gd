@@ -1,12 +1,12 @@
 class_name CommandExecutor
 
-var _cmd_string: CommandString = CommandString.new()
+var _cmd_timeline: CommandString = CommandString.new()
 
 func exec_command_queue(cmds: CommandQueue) -> void:
 	# Executes the passed in commands, once each command has been executed
 	# add a Checkpoint Command to indicate a spot to undo/redo to
 	# we do not want to undo half way between an action
-	_cmd_string.flush_unbounded_commands()
+	_cmd_timeline.flush_unbounded_commands()
 	while cmds.remaining_commands():
 		exec_command(cmds.get_next_command_())
 	exec_command(CheckpointCommand.new())
@@ -20,7 +20,7 @@ func exec_command(cmd: Command):
 		return
 	# execute command
 	cmd.do()
-	_cmd_string.add_executed_command(cmd)
+	_cmd_timeline.add_executed_command(cmd)
 	
 	# execute commands caused by passed in command execution
 	var resolve_cmds: CommandQueue = cmd.resolved_commands()
@@ -30,7 +30,7 @@ func exec_command(cmd: Command):
 
 
 func _undo_command() -> bool:
-	var last_command: Command = _cmd_string.step_back_()
+	var last_command: Command = _cmd_timeline.step_back_()
 	if last_command == null:
 		return false
 	last_command.undo()
@@ -38,7 +38,7 @@ func _undo_command() -> bool:
 
 func undo_action() -> bool:
 	# undo last command which may be a checkpoint
-	var last_command: Command = _cmd_string.step_back_()
+	var last_command: Command = _cmd_timeline.step_back_()
 	
 	if last_command == null:
 		return false
@@ -46,26 +46,26 @@ func undo_action() -> bool:
 	last_command.undo()
 
 	# undo untill checkpoint
-	last_command = _cmd_string.step_back_()
+	last_command = _cmd_timeline.step_back_()
 	while last_command != null:
 		#print("DEBUG loop undo, is checkpoint ", last_command is CheckpointCommand)
 		if last_command is CheckpointCommand:
-			_cmd_string.step_forward_()
+			_cmd_timeline.step_forward_()
 			break
 		last_command.undo()
-		last_command = _cmd_string.step_back_()
+		last_command = _cmd_timeline.step_back_()
 	return true
 
 func redo_action() -> bool:
 	# false either there was nothing to redo, or action command string was unbounded by checkpoint
 	# redo until null or checkpoint
-	var next_command: Command = _cmd_string.step_forward_()
+	var next_command: Command = _cmd_timeline.step_forward_()
 	while next_command != null and next_command is not CheckpointCommand:
 		next_command.do()
-		next_command = _cmd_string.step_forward_()
+		next_command = _cmd_timeline.step_forward_()
 	if next_command == null:
 		return false
 	return true
 	
 func dump():
-	_cmd_string.dump()
+	_cmd_timeline.dump()
