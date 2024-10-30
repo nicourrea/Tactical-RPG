@@ -66,6 +66,12 @@ func select():
 	
 func unselect():
 	self.get_node("tony").unselect()
+	
+func highlight_for_targeting():
+	self.get_node("tony").highlight_for_targeting()
+
+func unhighlight_for_targeting():
+	self.get_node("tony").unhighlight_for_targeting()
 
 func activate():
 	# call when changing action_points, when actions points is 0, darken the sprite to
