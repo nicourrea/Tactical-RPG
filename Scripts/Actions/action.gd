@@ -69,6 +69,6 @@ func can_be_used() -> bool:
 	if ap_cost > _character.get_action_points():
 		return false
 	if len(get_valid_targets()) == 0:
-		return false
+		return true
 	return true
 	

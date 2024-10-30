@@ -20,6 +20,7 @@ func lighten():
 	self.find_child("AnimatedSprite2D").modulate = Color(1, 1, 1)
 	
 func highlight_for_targeting():
+	print("highlighting character for targeting")
 	self.find_child("AnimatedSprite2D").modulate = Color(2, 2, 1)
 	
 func unhighlight_for_targeting():

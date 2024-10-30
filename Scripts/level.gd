@@ -10,6 +10,7 @@ var map: TileMapLayer
 # number of characters we want
 @export var amt_characters: int
 @onready var selection_area: Node2D = $Services/SelectionArea
+@onready var character_selector: Node2D = $Services/CharacterSelector
 
 
 # Stores the currently selected character, null if no character is selected
@@ -71,7 +72,7 @@ func _input(event: InputEvent) -> void:
 			var mouse_location: Vector2i = get_global_mouse_position()
 			# click event
 			if active_selector_ != null:
-				active_selector_.get_tile_from_click(mouse_location)
+				active_selector_.process_click(mouse_location)
 				active_selector_ = null
 				return
 			# check to see if any characters got clicked, then store it in clicked_character_
@@ -84,6 +85,7 @@ func _input(event: InputEvent) -> void:
 		print("load Move action")
 		selected_character_.start_move_action()
 	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
+		selected_character_.start_basic_attack_action()
 		print("load attack action")
 
 			
@@ -99,7 +101,7 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 func end_character_turn(character: Character) -> void:
 	# temp implementation of end_character_turn
 	# for now when the characters ends it turn, the force ends it turn
-	character.spend_action()
+
 	set_selected_character_(null)
 	if not active_force.has_character_with_ap():
 		end_force_turn()
@@ -242,3 +244,24 @@ func load_tile_selector(tiles: Array[Vector2i], action_callback: Callable):
 	selection_area.load_tile_selector(tiles, action_callback)
 	active_selector_ = selection_area
 	
+func load_character_selector(characters: Array[Character], action_callback: Callable, in_range_tiles: Array[Vector2i]):
+	character_selector.load_character_selector(characters, action_callback, in_range_tiles)
+	active_selector_ = character_selector
+	
+
+func get_opposing_characters(character: Character):
+	# returns all the characters that opposing the passed in character
+	var opposing_characters: Array[Character]
+	for f in forces:
+		if f.has_character(character):
+			continue
+		f.get_characters()
+		opposing_characters.append_array(f.get_characters())
+	return opposing_characters
+		
+func characters_in_range(characters: Array[Character], tiles: Array[Vector2i]) -> Array[Character]:
+	var in_range_characters: Array[Character]
+	for c in characters:
+		if c.get_current_tile() in tiles:
+			in_range_characters.append(c)
+	return in_range_characters
