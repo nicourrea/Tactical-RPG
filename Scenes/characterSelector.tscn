@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dmp3h8xv5yvmk" path="res://Assets/SpriteFrames/bluedude.tres" id="2_gh43f"]
 [ext_resource type="Texture2D" uid="uid://blgbdmvrdb6hd" path="res://Assets/Sprites/test.png" id="2_vkl2w"]
 [ext_resource type="SpriteFrames" uid="uid://dd10434pr0x32" path="res://Assets/SpriteFrames/redguy.tres" id="3_3yvy6"]
-[ext_resource type="Texture2D" uid="uid://b7r5e3vcd2j0w" path="res://Assets/Sprites/blue_selection.png" id="3_dkhcd"]
+[ext_resource type="Texture2D" uid="uid://b7r5e3vcd2j0w" path="res://Assets/Sprites/selection.png" id="5_x08hm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8y6vd"]
 texture = ExtResource("2_vkl2w")
@@ -122,14 +122,14 @@ terrain_set_0/terrain_0/name = "selection_border 0"
 terrain_set_0/terrain_0/color = Color(0.678056, 0.179624, 0.0593606, 1)
 sources/2 = SubResource("TileSetAtlasSource_8y6vd")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_khq8x"]
-texture = ExtResource("3_dkhcd")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5jswd"]
+texture = ExtResource("5_x08hm")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_6jxtr"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_khq8x")
+sources/3 = SubResource("TileSetAtlasSource_5jswd")
 
 [node name="CharacterSelector" type="Node2D"]
 script = ExtResource("1_5y1m1")
