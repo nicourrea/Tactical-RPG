@@ -2,6 +2,7 @@ class_name Force
 
 # Properties
 var _characters: Array[Character] # an array of Character objects
+var _death_list: Array[Character] #array for dead characters
 var name: String # name of the force
 
 func _init(n: String, c: Array[Character] = []) -> void:
@@ -18,6 +19,16 @@ func add_character(c: Character) -> Character:
 func remove_character(c: Character) -> Character:
 	if c in _characters: # search for the character
 		_characters.erase(c)	# remove the character
+	return c
+	
+func add_to_death_list(c: Character) -> Character:
+	_death_list.append(c)
+	_characters.erase(c)
+	return c
+
+func remove_from_death_list(c: Character) -> Character:
+	_death_list.erase(c)
+	_characters.append(c)
 	return c
 	
 # If the passed character is in the array, return true

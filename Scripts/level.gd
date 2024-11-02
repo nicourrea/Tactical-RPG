@@ -105,6 +105,22 @@ func end_character_turn(character: Character) -> void:
 	set_selected_character_(null)
 	if not active_force.has_character_with_ap():
 		end_force_turn()
+
+# checks for character death and manages it
+func check_character_death(character: Character) -> void:
+	if character.get_hp() <= 0:
+		# Remove from map, but don't free the node
+		character.hide()
+		var character_force = get_character_force(character)
+		character_force.add_to_death_list(character)
+		print(character.name, " has died.")
+
+# this function allows you to re-add the character later if needed, possibly?
+func undo_death(character: Character) -> void:
+	character.show()
+	var character_force = get_character_force(character)
+	character_force.remove_from_death_list(character)
+	print(character.name, " has been revived.")
 	
 func has_character_with_ap(force) -> bool:
 	for c in force:
