@@ -10,9 +10,12 @@ func hello(arg: Vector2i):
 
 func _ready():
 	if DEBUG:
-		load_tile_selector([Vector2i(5, 5), Vector2i(5, 6)], hello)
+		pass
+		# load_tile_selector([Vector2i(5, 5), Vector2i(5, 6)], hello)
 	else:
 		set_process_input(false)
+		# background.modulate = Color(0,0,1)
+		# outline.modulate = Color(0,0,1)
 
 
 func _input(event: InputEvent) -> void:
@@ -30,13 +33,15 @@ func is_active() -> bool:
 
 # arms the selectors with the valid list of of tiles, and callback to call if 
 # get_tile_from_click is called with a valid click
-func load_tile_selector(valid_tile_list: Array[Vector2i], callback: Callable, _in_range_tiles: Array[Vector2i] = [] ):
+func load_tile_selector(valid_tile_list: Array[Vector2i], callback: Callable, _in_range_tiles: Array[Vector2i], color_highlight: Color = Color(1,1,1)):
 	# in_range_tiles is not actually used for the tile selector, 
 	# its in here to have the same signuture as the character selector, which does uses it
 	# shouldnt be called if there is already an active callback
 	assert(not is_active())
 	_display_cells(valid_tile_list)
 	active_callback = callback
+	background.modulate = color_highlight
+	outline.modulate = color_highlight
 
 # The selector should be active, calls the active callback if valid tile was selected
 func process_click(click_location: Vector2i) -> bool:

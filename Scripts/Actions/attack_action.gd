@@ -6,6 +6,7 @@ func _init(character: Character) -> void:
 	super._init(character)
 	# Attack action logic for characters using the CharacterSelectorService
 	selector_function = Callable(MapServices, "load_character_selector")
+	highlight_color = Color(1,0.2,0,0.7)
 
 # This method returns the list of valid targets (enemies) the character can attack.
 func get_valid_targets() -> Array[Variant]:
