@@ -35,8 +35,6 @@ func _ready():
 		c.highlight_for_targeting()
 	else:
 		set_process_input(false)
-	outline.modulate = Color(1, 0, 0.1)
-	background.modulate = Color(1,0,0.1)
 
 # Handle mouse input events
 func _input(event: InputEvent) -> void:
@@ -47,13 +45,15 @@ func _input(event: InputEvent) -> void:
 			cancel_selector()
 
 # Character selector specific methods
-func load_character_selector(valid_list: Array[Character], callback: Callable, in_range_list: Array[Vector2i]):
+func load_character_selector(valid_list: Array[Character], callback: Callable, in_range_list: Array[Vector2i], color_highlight: Color = Color(1,1,1,1)):
 	# Highlight in-range characters with a different, lighter color
 	_display_characters(valid_list)
 	_display_cells(in_range_list)
 	valid_characters = valid_list
 	in_range_characters = in_range_list
 	active_callback = callback
+	outline.modulate = color_highlight
+	background.modulate = color_highlight
 
 # Detect click on characters and invoke the callback if clicked on valid character
 func process_click(click_location: Vector2):
@@ -117,7 +117,7 @@ func _display_cells(cells: Array[Vector2i]):
 		# get the four corresponding outline tiles and store it for later use
 		outline_cells.append_array(_expand_point(cell))
 		# draw background cells
-		background.set_cell(cell, 0, Vector2i(0,0))
+		background.set_cell(cell, 3, Vector2i(0,0))
 	# draw outline cells
 	_display_outline(outline_cells)
 	

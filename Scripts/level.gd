@@ -212,8 +212,8 @@ func move_character(character: Character, xy: Vector2i) -> void:
 	character.position.y = xy.y
 
 
-func start_move_action(character: Character) -> void:
-	load_move_selector(character)
+# func start_move_action(character: Character) -> void:
+# 	load_move_selector(character)
 
 
 func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
@@ -252,16 +252,16 @@ func get_character_move_callback(character: Character) -> Callable:
 		end_character_turn(character)
 	return character_move_function
 	
-func load_move_selector(character: Character):
+# func load_move_selector(character: Character):
 	# activate the tile selector
-	load_tile_selector(move_tiles(character), get_character_move_callback(character))
+	# load_tile_selector(move_tiles(character), get_character_move_callback(character))
 	
-func load_tile_selector(tiles: Array[Vector2i], action_callback: Callable):
-	selection_area.load_tile_selector(tiles, action_callback)
+func load_tile_selector(tiles: Array[Vector2i], action_callback: Callable, color_highlight: Color):
+	selection_area.load_tile_selector(tiles, action_callback, tiles, color_highlight)
 	active_selector_ = selection_area
 	
-func load_character_selector(characters: Array[Character], action_callback: Callable, in_range_tiles: Array[Vector2i]):
-	character_selector.load_character_selector(characters, action_callback, in_range_tiles)
+func load_character_selector(characters: Array[Character], action_callback: Callable, in_range_tiles: Array[Vector2i], color_highlight: Color):
+	character_selector.load_character_selector(characters, action_callback, in_range_tiles, color_highlight)
 	active_selector_ = character_selector
 	
 

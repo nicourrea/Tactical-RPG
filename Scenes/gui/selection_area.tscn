@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/selection_area.gd" id="1_a1c0j"]
 [ext_resource type="Texture2D" uid="uid://blgbdmvrdb6hd" path="res://Assets/Sprites/test.png" id="2_vrcya"]
-[ext_resource type="Texture2D" uid="uid://b7r5e3vcd2j0w" path="res://Assets/Sprites/blue_selection.png" id="3_cf1ok"]
+[ext_resource type="Texture2D" uid="uid://b7r5e3vcd2j0w" path="res://Assets/Sprites/selection.png" id="3_cf1ok"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_whfvk"]
 texture = ExtResource("2_vrcya")

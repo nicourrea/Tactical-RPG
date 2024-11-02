@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7r5e3vcd2j0w"
-path="res://.godot/imported/blue_selection.png-328330973990078b9c091ce821f2836b.ctex"
+uid="uid://pjkdwxsfwrm"
+path="res://.godot/imported/white_selection.png-3bec2da9947891a4db614a98fcaee39c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/blue_selection.png"
-dest_files=["res://.godot/imported/blue_selection.png-328330973990078b9c091ce821f2836b.ctex"]
+source_file="res://Assets/Sprites/Characters/mod/white_selection.png"
+dest_files=["res://.godot/imported/white_selection.png-3bec2da9947891a4db614a98fcaee39c.ctex"]
 
 [params]
 

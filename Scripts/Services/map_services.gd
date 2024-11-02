@@ -7,11 +7,11 @@ func load_level_node(node: Node):
 	_level_node = node
 
 # exposes these functions to everywhere
-func load_tile_selector(tiles: Array[Vector2i], callback: Callable, _unused):
-	_level_node.load_tile_selector(tiles, callback)
+func load_tile_selector(tiles: Array[Vector2i], callback: Callable, _unused, color_highlight: Color):
+	_level_node.load_tile_selector(tiles, callback, color_highlight)
 	
-func load_character_selector(tiles: Array[Character], callback: Callable, in_range_tiles: Array[Vector2i]):
-	_level_node.load_character_selector(tiles, callback, in_range_tiles)
+func load_character_selector(tiles: Array[Character], callback: Callable, in_range_tiles: Array[Vector2i], color_highlight: Color):
+	_level_node.load_character_selector(tiles, callback, in_range_tiles, color_highlight)
 
 func get_tiles_in_range(character: Character) -> Array[Vector2i]:
 	return _level_node.move_tiles(character)

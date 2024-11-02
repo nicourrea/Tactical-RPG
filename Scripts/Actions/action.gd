@@ -4,6 +4,7 @@ class_name Action
 var _character: Character
 var ap_cost: int = 1
 var sprite
+var highlight_color: Color = Color(1,1,1)
 
 # cooldown variables
 var turn_cooldown: int = 0
@@ -57,7 +58,7 @@ func _perform_sub_action(_target: Variant) -> void:
 
 func load_target_selector() -> void:
 	# activate the selector for user to perform action, Shouldnt override
-	selector_function.call(get_valid_targets(), Callable(self, "perform_action"), get_in_range_targets())
+	selector_function.call(get_valid_targets(), Callable(self, "perform_action"), get_in_range_targets(), highlight_color)
 	
 	
 func can_be_used() -> bool:
