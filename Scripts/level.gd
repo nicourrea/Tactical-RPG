@@ -17,6 +17,7 @@ var map: TileMapLayer
 var selected_character_: Character
 var forces: Array[Force]
 var _index_of_active_force: int = 0
+var _command_executor: CommandExecutor
 var active_force: Force :
 	get:
 		return forces[_index_of_active_force]
@@ -64,6 +65,7 @@ func _ready() -> void:
 		y += 64
 		
 	MapServices.load_level_node(self)
+	_command_executor = CommandExecutor.new()
 
 
 func _input(event: InputEvent) -> void:
@@ -87,6 +89,10 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
 		selected_character_.start_basic_attack_action()
 		print("load attack action")
+	elif event.is_action("undo_action", true) and active_selector_ == null:
+		_command_executor.undo_action()
+	elif event.is_action("redo_action", true) and active_selector_ == null:
+		_command_executor.redo_action()
 
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
@@ -189,7 +195,7 @@ func set_selected_character_(character_: Character):
 			selected_character_.unselect()
 			selected_character_ = null
 		return selected_character_  # selected_character_ is always null here
-		
+	print("Clicked character ap", character_.get_action_points())
 	if character_ == selected_character_:
 
 		# unselect character and set to null, selected_character_ cant be null here
@@ -281,3 +287,7 @@ func characters_in_range(characters: Array[Character], tiles: Array[Vector2i]) -
 		if c.get_current_tile() in tiles:
 			in_range_characters.append(c)
 	return in_range_characters
+
+
+func execute_command_queue(command_queue: CommandQueue):
+	_command_executor.exec_command_queue(command_queue)

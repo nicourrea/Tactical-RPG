@@ -42,17 +42,27 @@ func get_in_range_targets() -> Array[Variant]:
 
 
 func perform_action(target: Variant) -> void:
+	var command_execution_command = CommandQueue.new()
 	# wrapper function for the actual action execution, Shouldnt override
-	_perform_sub_action(target)
-	remaining_charges -= 1
-	remaining_cooldown = turn_cooldown
-	_character.set_action_points(_character.get_action_points() - ap_cost)
+	command_execution_command.add_command_queue(_perform_sub_action(target))
+	
+	# remaining_charges -= 1
+	command_execution_command.add_command(SpendActionChargeCommand.new(self, 1))
+	
+	# remaining_cooldown = turn_cooldown
+	command_execution_command.add_command(AddActionCooldownCommand.new(self, turn_cooldown))
+	
+	#_character.set_action_points(_character.get_action_points() - ap_cost)
+	command_execution_command.add_command(SpendApCommand.new(_character, ap_cost))
+	
+	# 
+	MapServices.execute_command_queue(command_execution_command)
 	MapServices.end_characters_action(_character)
 	
 
-func _perform_sub_action(_target: Variant) -> void:
+func _perform_sub_action(_target: Variant) -> CommandQueue:
 	# override this function to perform action
-	return
+	return CommandQueue.new()
 
 
 func load_target_selector() -> void:

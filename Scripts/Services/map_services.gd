@@ -28,4 +28,6 @@ func get_valid_tiles_for_character(character: Character) -> Array[Vector2i]:
 func get_valid_targets_in_range(character: Character, in_range_tiles: Array[Vector2i]) -> Array[Character]:
 	var all_enemy_characters = _level_node.get_opposing_characters(character)
 	return _level_node.characters_in_range(all_enemy_characters, in_range_tiles)
-	
+
+func execute_command_queue(cmd_queue: CommandQueue):
+	_level_node.execute_command_queue(cmd_queue)

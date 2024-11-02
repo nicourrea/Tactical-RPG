@@ -11,6 +11,7 @@ func _init(character: Character, ap_loss: int):
 func do() -> void:
 	var current_ap = _subject_character.get_action_points()
 	_subject_character.set_action_points(current_ap - _ap_amount)
+	print("setting character ap to ", current_ap - _ap_amount)
 	
 func undo() -> void:
 	var current_ap = _subject_character.get_action_points()

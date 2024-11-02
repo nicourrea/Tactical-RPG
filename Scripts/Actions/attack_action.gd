@@ -7,6 +7,7 @@ func _init(character: Character) -> void:
 	# Attack action logic for characters using the CharacterSelectorService
 	selector_function = Callable(MapServices, "load_character_selector")
 
+
 # This method returns the list of valid targets (enemies) the character can attack.
 func get_valid_targets() -> Array[Variant]:
 	# Call a method from CharacterSelectorService to get valid attackable targets
@@ -25,7 +26,11 @@ func get_in_range_targets() -> Array[Variant]:
 	return all_tiles
 
 #performs the attack action on the selected target.
-func _perform_sub_action(target: Variant) -> void:
+func _perform_sub_action(target: Variant) -> CommandQueue:
 	# todo, overhaul attack alogrthim by making a strike class
+	var cmd_q = CommandQueue.new()
 	var damage_amount = _character.calculate_damage(target)
-	target.change_hp(-damage_amount)
+	
+	# target.change_hp(-damage_amount)
+	cmd_q.add_command(DamamgeCommand.new(target, damage_amount))
+	return cmd_q

@@ -1,5 +1,5 @@
 extends Command
-class_name AddActionCommand
+class_name AddActionCooldownCommand
 
 var _subject_action: Action
 var _cooldown_amount: int

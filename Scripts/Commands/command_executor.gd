@@ -6,6 +6,7 @@ func exec_command_queue(cmds: CommandQueue) -> void:
 	# Executes the passed in commands, once each command has been executed
 	# add a Checkpoint Command to indicate a spot to undo/redo to
 	# we do not want to undo half way between an action
+	print(cmds)
 	_cmd_timeline.flush_unbounded_commands()
 	while cmds.remaining_commands():
 		exec_command(cmds.get_next_command_())

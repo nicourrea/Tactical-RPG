@@ -22,3 +22,7 @@ func get_next_command_() -> Command:
 func add_command(cmd: Command):
 	_queue.append(cmd)
 	_count += 1
+	
+func add_command_queue(cmd_q: CommandQueue):
+	_queue.append_array(cmd_q._queue)
+	_count += cmd_q._count
