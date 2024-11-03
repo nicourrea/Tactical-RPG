@@ -50,10 +50,11 @@ func perform_action(target: Variant) -> void:
 	command_execution_command.add_command(SpendActionChargeCommand.new(self, 1))
 	
 	# remaining_cooldown = turn_cooldown
-	command_execution_command.add_command(AddActionCooldownCommand.new(self, turn_cooldown))
+	command_execution_command.add_command(SetActionCooldownCommand.new(self, turn_cooldown))
 	
 	#_character.set_action_points(_character.get_action_points() - ap_cost)
-	command_execution_command.add_command(SpendApCommand.new(_character, ap_cost))
+	var new_ap_amount = _character.get_action_points() - ap_cost
+	command_execution_command.add_command(SetApCommand.new(_character, new_ap_amount))
 	
 	# 
 	MapServices.execute_command_queue(command_execution_command)
@@ -79,6 +80,8 @@ func can_be_used() -> bool:
 	if ap_cost > _character.get_action_points():
 		return false
 	if len(get_valid_targets()) == 0:
+		# todo this is true so it doesnt crash when selecting an action, this should be set to false
+		# once we add a way of removing the ability to select these actions that have no target
 		return true
 	return true
 	

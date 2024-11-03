@@ -5,6 +5,7 @@ var Frames = SpriteFrames
 var _action_points: int
 var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
+var ap_per_turn := 1
 var _current_tile: Vector2i
 var action_list: Array[Action]
 
@@ -87,6 +88,16 @@ func is_alive() -> bool:
 func get_hp() -> int:
 	return character_data.hp
 
+func end_character_turn_resolve_commands() -> CommandQueue:
+	# this function gets called at the end of a forces turn
+	var turn_end_commands_queue: CommandQueue = CommandQueue.new()
+	for action in action_list:
+		if action.remaining_cooldown > 0:
+			# reduce cooldown by one
+			turn_end_commands_queue.add_command(SetActionCooldownCommand.new(action,action.remaining_cooldown -1))
+	turn_end_commands_queue.add_command(SetApCommand.new(self, ap_per_turn))
+	return turn_end_commands_queue
+		
 # for what ever reason, calling Character.new() does not load children that are also scenes
 # the load(...) still works however. We cant pass arguements to the load, so we are stuck to make
 # our own init

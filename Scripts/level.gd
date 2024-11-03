@@ -89,10 +89,13 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
 		selected_character_.start_basic_attack_action()
 		print("load attack action")
-	elif event.is_action("undo_action", true) and active_selector_ == null:
+	elif event.is_action_pressed("undo_action", true) and active_selector_ == null:
 		_command_executor.undo_action()
-	elif event.is_action("redo_action", true) and active_selector_ == null:
+	elif event.is_action_pressed("redo_action", true) and active_selector_ == null:
 		_command_executor.redo_action()
+	elif event.is_action_pressed("end_turn", true) and active_selector_ == null:
+		print("ending forces turn")
+		end_active_force_turn()
 
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
@@ -109,8 +112,9 @@ func end_character_turn(character: Character) -> void:
 	# for now when the characters ends it turn, the force ends it turn
 
 	set_selected_character_(null)
-	if not active_force.has_character_with_ap():
-		end_force_turn()
+	return
+	#if not active_force.has_character_with_ap():
+		#end_force_turn()
 
 # checks for character death and manages it
 func check_character_death(character: Character) -> void:
@@ -135,6 +139,7 @@ func has_character_with_ap(force) -> bool:
 	return false
 	
 func end_force_turn() -> void:
+	assert(false)
 	# temp implementation of end_force_turn
 	# add end_turn() func when each force has ended their turn
 	print("ending force ", _index_of_active_force, "'s turn")
@@ -291,3 +296,24 @@ func characters_in_range(characters: Array[Character], tiles: Array[Vector2i]) -
 
 func execute_command_queue(command_queue: CommandQueue):
 	_command_executor.exec_command_queue(command_queue)
+
+
+func end_active_force_turn():
+	var index_of_next_force: int = (_index_of_active_force + 1) % len(forces)
+	var cmd_queue: CommandQueue = CommandQueue.new()
+	cmd_queue.add_command(EndTurnCommand.new(active_force, forces[index_of_next_force]))
+	print(" end turn", _index_of_active_force ,index_of_next_force)
+	execute_command_queue(cmd_queue)
+	
+func set_active_force(force: Force) -> void:
+	var index_of_passed_force: int = 0
+	print(force)
+	for f in forces:
+		print(index_of_passed_force, " ", f)
+		if is_same(f, force):
+			_index_of_active_force = index_of_passed_force
+			return
+		index_of_passed_force += 1
+	assert(false, "Force does not exist in forces array")
+			
+	

@@ -51,3 +51,11 @@ func refresh_action_points() -> void:
 		
 func get_characters() -> Array[Character]:
 	return _characters
+
+# this command is called in the resolve section of end fore command
+func end_force_turn_resolve_commands() -> CommandQueue:
+	var turn_end_commands_queue = CommandQueue.new()
+	for c in _characters:
+		turn_end_commands_queue.add_command_queue(c.end_character_turn_resolve_commands())
+	return turn_end_commands_queue
+	

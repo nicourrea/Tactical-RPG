@@ -31,3 +31,6 @@ func get_valid_targets_in_range(character: Character, in_range_tiles: Array[Vect
 
 func execute_command_queue(cmd_queue: CommandQueue):
 	_level_node.execute_command_queue(cmd_queue)
+
+func set_active_force(force: Force):
+	_level_node.set_active_force(force)
