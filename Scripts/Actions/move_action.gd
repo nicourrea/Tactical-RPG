@@ -12,6 +12,9 @@ func get_valid_targets() -> Array[Variant]:
 	return valid_tiles
 	
 #moves character to the selected tile
-func _perform_sub_action(target: Variant) -> void:
-	MapServices.move_character_to_tile(_character, target)
+func _perform_sub_action(target: Variant) -> CommandQueue:
+	var cmd_q = CommandQueue.new()
+	# MapServices.move_character_to_tile(_character, target)
+	cmd_q.add_command(MoveCommand.new(_character, target))
+	return cmd_q
 	

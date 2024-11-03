@@ -17,6 +17,7 @@ var map: TileMapLayer
 var selected_character_: Character
 var forces: Array[Force]
 var _index_of_active_force: int = 0
+var _command_executor: CommandExecutor
 var active_force: Force :
 	get:
 		return forces[_index_of_active_force]
@@ -64,6 +65,7 @@ func _ready() -> void:
 		y += 64
 		
 	MapServices.load_level_node(self)
+	_command_executor = CommandExecutor.new()
 
 
 func _input(event: InputEvent) -> void:
@@ -87,6 +89,13 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
 		selected_character_.start_basic_attack_action()
 		print("load attack action")
+	elif event.is_action_pressed("undo_action", true) and active_selector_ == null:
+		_command_executor.undo_action()
+	elif event.is_action_pressed("redo_action", true) and active_selector_ == null:
+		_command_executor.redo_action()
+	elif event.is_action_pressed("end_turn", true) and active_selector_ == null:
+		print("ending forces turn")
+		end_active_force_turn()
 
 			
 func check_character_clicked_(global_pose: Vector2i) -> Character:
@@ -103,8 +112,9 @@ func end_character_turn(character: Character) -> void:
 	# for now when the characters ends it turn, the force ends it turn
 
 	set_selected_character_(null)
-	if not active_force.has_character_with_ap():
-		end_force_turn()
+	return
+	#if not active_force.has_character_with_ap():
+		#end_force_turn()
 
 # checks for character death and manages it
 func check_character_death(character: Character) -> void:
@@ -129,6 +139,7 @@ func has_character_with_ap(force) -> bool:
 	return false
 	
 func end_force_turn() -> void:
+	assert(false)
 	# temp implementation of end_force_turn
 	# add end_turn() func when each force has ended their turn
 	print("ending force ", _index_of_active_force, "'s turn")
@@ -189,7 +200,7 @@ func set_selected_character_(character_: Character):
 			selected_character_.unselect()
 			selected_character_ = null
 		return selected_character_  # selected_character_ is always null here
-		
+	print("Clicked character ap", character_.get_action_points())
 	if character_ == selected_character_:
 
 		# unselect character and set to null, selected_character_ cant be null here
@@ -281,3 +292,28 @@ func characters_in_range(characters: Array[Character], tiles: Array[Vector2i]) -
 		if c.get_current_tile() in tiles:
 			in_range_characters.append(c)
 	return in_range_characters
+
+
+func execute_command_queue(command_queue: CommandQueue):
+	_command_executor.exec_command_queue(command_queue)
+
+
+func end_active_force_turn():
+	var index_of_next_force: int = (_index_of_active_force + 1) % len(forces)
+	var cmd_queue: CommandQueue = CommandQueue.new()
+	cmd_queue.add_command(EndTurnCommand.new(active_force, forces[index_of_next_force]))
+	print(" end turn", _index_of_active_force ,index_of_next_force)
+	execute_command_queue(cmd_queue)
+	
+func set_active_force(force: Force) -> void:
+	var index_of_passed_force: int = 0
+	print(force)
+	for f in forces:
+		print(index_of_passed_force, " ", f)
+		if is_same(f, force):
+			_index_of_active_force = index_of_passed_force
+			return
+		index_of_passed_force += 1
+	assert(false, "Force does not exist in forces array")
+			
+	

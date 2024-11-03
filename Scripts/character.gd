@@ -5,8 +5,11 @@ var Frames = SpriteFrames
 var _action_points: int
 var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
+var ap_per_turn := 1
 var _current_tile: Vector2i
 var action_list: Array[Action]
+
+var _alive_flag: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,6 +68,10 @@ func refresh_action_points() -> int:
 	
 func get_action_points() -> int:
 	return _action_points
+
+func set_action_points(amt: int) -> void:
+	_action_points = amt
+	activate()
 	
 func get_current_tile() -> Vector2i:
 	return Vector2i(_current_tile)
@@ -74,7 +81,23 @@ func move_to_tile(tile: Vector2i) -> void:
 	# doesnt actually move the character
 	# suggestion, give sington access to the map, or services for moving
 	_current_tile = tile
+	
+func is_alive() -> bool:
+	return _alive_flag
 
+func get_hp() -> int:
+	return character_data.hp
+
+func end_character_turn_resolve_commands() -> CommandQueue:
+	# this function gets called at the end of a forces turn
+	var turn_end_commands_queue: CommandQueue = CommandQueue.new()
+	for action in action_list:
+		if action.remaining_cooldown > 0:
+			# reduce cooldown by one
+			turn_end_commands_queue.add_command(SetActionCooldownCommand.new(action,action.remaining_cooldown -1))
+	turn_end_commands_queue.add_command(SetApCommand.new(self, ap_per_turn))
+	return turn_end_commands_queue
+		
 # for what ever reason, calling Character.new() does not load children that are also scenes
 # the load(...) still works however. We cant pass arguements to the load, so we are stuck to make
 # our own init
