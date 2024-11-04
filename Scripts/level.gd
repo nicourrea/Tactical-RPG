@@ -285,7 +285,8 @@ func get_opposing_characters(character: Character):
 		f.get_characters()
 		opposing_characters.append_array(f.get_characters())
 	return opposing_characters
-		
+
+
 func characters_in_range(characters: Array[Character], tiles: Array[Vector2i]) -> Array[Character]:
 	var in_range_characters: Array[Character]
 	for c in characters:
@@ -304,7 +305,8 @@ func end_active_force_turn():
 	cmd_queue.add_command(EndTurnCommand.new(active_force, forces[index_of_next_force]))
 	print(" end turn", _index_of_active_force ,index_of_next_force)
 	execute_command_queue(cmd_queue)
-	
+
+
 func set_active_force(force: Force) -> void:
 	var index_of_passed_force: int = 0
 	print(force)
