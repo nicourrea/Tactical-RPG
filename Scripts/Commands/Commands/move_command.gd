@@ -1,5 +1,5 @@
 extends Command
-class_name MoveCommand
+class_name CommandMove
 
 var _subject_character: Character
 var _object_tile: Vector2i

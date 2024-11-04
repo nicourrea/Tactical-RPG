@@ -56,7 +56,7 @@ func dump():
 	print("dumping contents of command string")
 	print("index ", _current_index, " count ", _command_count)
 	for x: Command in _command_string:
-		if x is CheckpointCommand:
+		if x is CommandCheckpoint:
 			print("Checkpoint")
 		else:
 			print("Command")

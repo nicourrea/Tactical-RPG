@@ -33,5 +33,5 @@ func _perform_sub_action(target: Variant) -> CommandQueue:
 	var damage_amount = _character.calculate_damage(target)
 	
 	# target.change_hp(-damage_amount)
-	cmd_q.add_command(DamamgeCommand.new(target, damage_amount))
+	cmd_q.add_command(CommandDamamge.new(target, damage_amount))
 	return cmd_q

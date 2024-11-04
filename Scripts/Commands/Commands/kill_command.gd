@@ -1,5 +1,5 @@
 extends Command
-class_name KillCommand
+class_name CommandKill
 
 var _subject_character: Character
 

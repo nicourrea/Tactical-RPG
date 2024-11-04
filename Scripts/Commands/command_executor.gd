@@ -10,7 +10,7 @@ func exec_command_queue(cmds: CommandQueue) -> void:
 	_cmd_timeline.flush_unbounded_commands()
 	while cmds.remaining_commands():
 		exec_command(cmds.get_next_command_())
-	exec_command(CheckpointCommand.new())
+	exec_command(CommandCheckpoint.new())
 		
 
 func exec_command(cmd: Command):
@@ -50,7 +50,7 @@ func undo_action() -> bool:
 	last_command = _cmd_timeline.step_back_()
 	while last_command != null:
 		#print("DEBUG loop undo, is checkpoint ", last_command is CheckpointCommand)
-		if last_command is CheckpointCommand:
+		if last_command is CommandCheckpoint:
 			_cmd_timeline.step_forward_()
 			break
 		last_command.undo()
@@ -61,7 +61,7 @@ func redo_action() -> bool:
 	# false either there was nothing to redo, or action command string was unbounded by checkpoint
 	# redo until null or checkpoint
 	var next_command: Command = _cmd_timeline.step_forward_()
-	while next_command != null and next_command is not CheckpointCommand:
+	while next_command != null and next_command is not CommandCheckpoint:
 		next_command.do()
 		next_command = _cmd_timeline.step_forward_()
 	if next_command == null:

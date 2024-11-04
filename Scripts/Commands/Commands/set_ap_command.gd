@@ -1,5 +1,5 @@
 extends Command
-class_name SetApCommand
+class_name CommandSetAp
 
 var _subject_character: Character
 var _ap_amount: int
