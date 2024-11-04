@@ -37,6 +37,11 @@ func has_character(c: Character) -> bool:
 		return true
 	return false
 	
+func has_dead_character(c: Character) -> bool:
+	if c in _death_list:
+		return true
+	return false
+	
 # If there is a Character in the force with unspent points, return true
 func has_character_with_ap() -> bool:
 	for c in _characters:

@@ -45,3 +45,9 @@ func execute_command_queue(cmd_queue: CommandQueue):
 
 func set_active_force(force: Force):
 	_level_node.set_active_force(force)
+
+func kill_character(character: Character):
+	_level_node.kill_character(character)
+
+func unkill_character(character: Character):
+	_level_node.unkill_character(character)

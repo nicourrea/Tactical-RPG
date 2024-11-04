@@ -34,7 +34,7 @@ func calculate_damage(target_character: Character):
 	# return the amount of damage an attack will do agaisnt a character
 	# todo overhaul by adding a strike class
 	# todo take into account targets defense
-	return 1
+	return 4
 
 func change_hp(add_amount: int):
 	character_data.hp += add_amount
