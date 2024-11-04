@@ -132,19 +132,17 @@ func end_character_action(character: Character) -> void:
 
 
 # checks for character death and manages it
-func check_character_death(character: Character) -> void:
-	if character.get_hp() <= 0:
-		# Remove from map, but don't free the node
-		character.hide()
-		var character_force = get_character_force(character)
-		character_force.add_to_death_list(character)
-		print(character.name, " has died.")
-
+func kill_character(character: Character) -> void:
+	# Remove from map, but don't free the node
+	character.hide()
+	var character_force = get_character_force(character)
+	character_force.add_to_death_list(character)
+	print(character.name, " has died.")
 
 # this function allows you to re-add the character later if needed, possibly?
-func undo_death(character: Character) -> void:
+func unkill_character(character: Character) -> void:
 	character.show()
-	var character_force = get_character_force(character)
+	var character_force = get_dead_character_force(character)
 	character_force.remove_from_death_list(character)
 	print(character.name, " has been revived.")
 
@@ -159,6 +157,15 @@ func get_character_force(character: Character) -> Force:
 	# returns the force the character is part of
 	for f in forces:
 		if f.has_character(character):
+			return f
+	print("ERROR, character is not in a force")
+	assert(false)
+	return forces[0]
+
+func get_dead_character_force(character: Character) -> Force:
+	# returns the force the character is part of
+	for f in forces:
+		if f.has_dead_character(character):
 			return f
 	print("ERROR, character is not in a force")
 	assert(false)
