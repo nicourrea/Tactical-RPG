@@ -94,8 +94,8 @@ func end_character_turn_resolve_commands() -> CommandQueue:
 	for action in action_list:
 		if action.remaining_cooldown > 0:
 			# reduce cooldown by one
-			turn_end_commands_queue.add_command(SetActionCooldownCommand.new(action,action.remaining_cooldown -1))
-	turn_end_commands_queue.add_command(SetApCommand.new(self, ap_per_turn))
+			turn_end_commands_queue.add_command(CommandSetActionCooldown.new(action,action.remaining_cooldown -1))
+	turn_end_commands_queue.add_command(CommandSetAp.new(self, ap_per_turn))
 	return turn_end_commands_queue
 		
 # for what ever reason, calling Character.new() does not load children that are also scenes

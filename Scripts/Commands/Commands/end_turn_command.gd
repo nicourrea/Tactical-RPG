@@ -1,5 +1,5 @@
 extends Command
-class_name EndTurnCommand
+class_name CommandEndTurn
 
 var _subject_force: Force
 var _object_force: Force

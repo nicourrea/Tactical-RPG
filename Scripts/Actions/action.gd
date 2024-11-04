@@ -48,14 +48,14 @@ func perform_action(target: Variant) -> void:
 	command_execution_command.add_command_queue(_perform_sub_action(target))
 	
 	# remaining_charges -= 1
-	command_execution_command.add_command(SpendActionChargeCommand.new(self, 1))
+	command_execution_command.add_command(CommandSetActionCharge.new(self, remaining_charges - 1))
 	
 	# remaining_cooldown = turn_cooldown
-	command_execution_command.add_command(SetActionCooldownCommand.new(self, turn_cooldown))
+	command_execution_command.add_command(CommandSetActionCooldown.new(self, turn_cooldown))
 	
 	#_character.set_action_points(_character.get_action_points() - ap_cost)
 	var new_ap_amount = _character.get_action_points() - ap_cost
-	command_execution_command.add_command(SetApCommand.new(_character, new_ap_amount))
+	command_execution_command.add_command(CommandSetAp.new(_character, new_ap_amount))
 	
 	# 
 	MapServices.execute_command_queue(command_execution_command)

@@ -302,7 +302,7 @@ func execute_command_queue(command_queue: CommandQueue):
 func end_active_force_turn():
 	var index_of_next_force: int = (_index_of_active_force + 1) % len(forces)
 	var cmd_queue: CommandQueue = CommandQueue.new()
-	cmd_queue.add_command(EndTurnCommand.new(active_force, forces[index_of_next_force]))
+	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
 	print(" end turn", _index_of_active_force ,index_of_next_force)
 	execute_command_queue(cmd_queue)
 
