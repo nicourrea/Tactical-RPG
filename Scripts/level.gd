@@ -12,7 +12,6 @@ var map: TileMapLayer
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
 
-
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
 var forces: Array[Force]
@@ -28,10 +27,7 @@ var active_selector_ = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print(MapServices)
-	
 	self.selected_character_ = null
-	
 	var player_force: Force = Force.new("Player")
 	var enemy_force: Force = Force.new("Enemy")
 	forces = [player_force, enemy_force]
@@ -106,15 +102,13 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 			if(c.global_point_in_hitbox(global_pose)):
 				return c
 	return null
-	
+
+
 func end_character_turn(character: Character) -> void:
 	# temp implementation of end_character_turn
-	# for now when the characters ends it turn, the force ends it turn
-
 	set_selected_character_(null)
 	return
-	#if not active_force.has_character_with_ap():
-		#end_force_turn()
+
 
 # checks for character death and manages it
 func check_character_death(character: Character) -> void:
@@ -125,26 +119,29 @@ func check_character_death(character: Character) -> void:
 		character_force.add_to_death_list(character)
 		print(character.name, " has died.")
 
+
 # this function allows you to re-add the character later if needed, possibly?
 func undo_death(character: Character) -> void:
 	character.show()
 	var character_force = get_character_force(character)
 	character_force.remove_from_death_list(character)
 	print(character.name, " has been revived.")
-	
-func has_character_with_ap(force) -> bool:
-	for c in force:
-		if c.get_action_points():
-			return true
-	return false
-	
-func end_force_turn() -> void:
-	assert(false)
-	# temp implementation of end_force_turn
-	# add end_turn() func when each force has ended their turn
-	print("ending force ", _index_of_active_force, "'s turn")
-	active_force.refresh_action_points()
-	_index_of_active_force = (_index_of_active_force + 1) % len(forces)
+
+# todo remove
+#func has_character_with_ap(force) -> bool:
+	#for c in force:
+		#if c.get_action_points():
+			#return true
+	#return false
+
+
+#func end_force_turn() -> void:
+	#assert(false)
+	## temp implementation of end_force_turn
+	## add end_turn() func when each force has ended their turn
+	#print("ending force ", _index_of_active_force, "'s turn")
+	#active_force.refresh_action_points()
+	#_index_of_active_force = (_index_of_active_force + 1) % len(forces)
 	
 func end_turn() -> void:
 	# call when all forces finished their turn
@@ -158,16 +155,16 @@ func move_character_to_clicked_tile(character: Character, clicked_pose: Vector2i
 	# get index of the cell clicked
 	var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(clicked_pose)
 	move_character_to_tile(character, clicked_cell_index)
-			
-	
-func can_attack_selected(character_: Character) -> bool:
-	# a character is allowed to attack another character if they are apart of two different forces
-	if character_ == null or selected_character_ == null:
-		return false
-	# check to see if the two characters are apart of the same force
-	if is_same(get_character_force(character_), get_character_force(selected_character_)):
-		return false
-	return true
+
+# remove
+#func can_attack_selected(character_: Character) -> bool:
+	## a character is allowed to attack another character if they are apart of two different forces
+	#if character_ == null or selected_character_ == null:
+		#return false
+	## check to see if the two characters are apart of the same force
+	#if is_same(get_character_force(character_), get_character_force(selected_character_)):
+		#return false
+	#return true
 		
 	
 func get_character_force(character: Character) -> Force:
@@ -253,15 +250,15 @@ func move_tiles(character: Character) -> Array[Vector2i]:
 		for c in force.get_characters():
 			all_tiles.erase(c.get_current_tile())
 	return all_tiles
-
-func get_character_move_callback(character: Character) -> Callable:
-	# wrapper class for making the move function have the character already passed in
-	# this is because the selector is going to call the move_character_to_tile
-	# with just the clicked tile index
-	var character_move_function: Callable = func move_this_character(x):
-		move_character_to_tile(character, x)
-		end_character_turn(character)
-	return character_move_function
+# todo remove
+#func get_character_move_callback(character: Character) -> Callable:
+	## wrapper class for making the move function have the character already passed in
+	## this is because the selector is going to call the move_character_to_tile
+	## with just the clicked tile index
+	#var character_move_function: Callable = func move_this_character(x):
+		#move_character_to_tile(character, x)
+		#end_character_turn(character)
+	#return character_move_function
 	
 # func load_move_selector(character: Character):
 	# activate the tile selector
