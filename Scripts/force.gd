@@ -64,3 +64,10 @@ func end_force_turn_resolve_commands() -> CommandQueue:
 		turn_end_commands_queue.add_command_queue(c.end_character_turn_resolve_commands())
 	return turn_end_commands_queue
 	
+
+func get_occupied_tiles() -> Array[Vector2i]:
+	# returns an array of all the tiles that the living characters occupy
+	var occupied_tiles: Array[Vector2i]
+	for c in _characters:
+		occupied_tiles.append(c.get_current_tile())
+	return occupied_tiles
