@@ -11,6 +11,7 @@ var map: TileMapLayer
 @export var amt_characters: int
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
+@onready var navigation: Node = $Services/Navigation
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -74,6 +75,8 @@ func _ready() -> void:
 	MapServices.load_level_node(self)
 	
 	_command_executor = CommandExecutor.new()
+	
+	navigation.load_navigation(map, forces)
 
 
 func _input(event: InputEvent) -> void:
@@ -109,6 +112,7 @@ func _input(event: InputEvent) -> void:
 		_command_executor.redo_action()
 	elif event.is_action_pressed("end_turn", true) and active_selector_ == null:
 		print("ending forces turn")
+		set_selected_character_(null)
 		end_active_force_turn()
 
 
@@ -242,23 +246,8 @@ func move_character_to_tile(character: Character, tile_index: Vector2i) -> void:
 # this is a stand in for a flood file algorithm 
 var valid_tiles = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1], [0, -2], [1, -1], [3, 0], [2, 1], [1, 2], [0, 3], [-1, 2], [-2, 1], [-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [4, 0], [3, 1], [2, 2], [1, 3], [0, 4], [-1, 3], [-2, 2], [-3, 1], [-4, 0], [-3, -1], [-2, -2], [-1, -3], [0, -4], [1, -3], [2, -2], [3, -1]]
 
-func move_tiles(character: Character) -> Array[Vector2i]:
-	# stand in function for flood fill navigation
-	# returns a list of tiles that the passed in character can move to
-	var all_tiles: Array[Vector2i]
-	var character_x = character.get_current_tile().x
-	var character_y = character.get_current_tile().y
-	for valid_tile in valid_tiles:
-		var absolute_tile = Vector2i(valid_tile[0] + character_x, valid_tile[1] + character_y)
-		var target_tile = self.map.get_cell_tile_data(absolute_tile)
-		if(self.map.get_cell_tile_data(absolute_tile) != null):
-			if(target_tile.get_custom_data("Walkable")):
-				all_tiles.append(absolute_tile)
-	# remove cells that contain players
-	for force in forces:
-		for c in force.get_characters():
-			all_tiles.erase(c.get_current_tile())
-	return all_tiles
+func navigation_flood_fill(character: Character, movement: int) -> Array[Vector2i]:
+	return navigation.navigation_character_movement(character, movement)
 
 
 # starts the tile selector, should only be called by the actions
@@ -322,4 +311,3 @@ func set_active_force(force: Force) -> void:
 		index_of_passed_force += 1
 	assert(false, "Force does not exist in forces array")
 			
-	

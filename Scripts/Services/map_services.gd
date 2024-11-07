@@ -30,9 +30,9 @@ func move_character_to_tile(character: Character, tile_index: Vector2i):
 	_level_node.move_character_to_tile(character, tile_index)
 
 # todo rename these to be more concise on what they are doing
-func get_valid_tiles_for_character(character: Character) -> Array[Vector2i]:
+func character_movement_tiles(character: Character, movement_range: int) -> Array[Vector2i]:
 	# returns the list of tiles the character can move to
-	return _level_node.move_tiles(character)
+	return _level_node.navigation_flood_fill(character, movement_range)
 
 func get_valid_targets_in_range(character: Character, in_range_tiles: Array[Vector2i]) -> Array[Character]:
 	# returns all of the characters that are in the in_range_tiles, that the chracter can target
