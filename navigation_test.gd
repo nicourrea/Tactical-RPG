@@ -52,7 +52,11 @@ func _input(event: InputEvent) -> void:
 			selection_area.process_click(get_global_mouse_position())
 			var in_range_tiles = navigation.navigation_character_movement(base_character, 10)
 			selection_area.load_tile_selector(in_range_tiles, Callable(self, "move_base_to_tile"), in_range_tiles, Color(0.1, 0.1, 1))
-	
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+			selection_area.cancel_tile_selector()
+			var clicked_cell_index: Vector2i = self.map.get_icell_from_global_coordinate(get_global_mouse_position())
+			var nav_path = navigation.navigation_astar(base_character.get_current_tile(), clicked_cell_index)
+			selection_area.load_tile_selector(nav_path, Callable(self, "move_base_to_tile"), nav_path, Color(0.1, 1, 1))
 
 func hello(arg: Vector2i):
 	print('hello  ', arg)

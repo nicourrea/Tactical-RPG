@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://d0o01ygytq70s"]
+[gd_scene load_steps=16 format=4 uid="uid://d0o01ygytq70s"]
 
 [ext_resource type="Script" path="res://navigation_test.gd" id="1_u8o2b"]
 [ext_resource type="Texture2D" uid="uid://d2ns6bhemwe0c" path="res://Assets/Sprites/wall.png" id="2_otoo7"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://Scripts/map_01.gd" id="5_71fwy"]
 [ext_resource type="Script" path="res://Scripts/Navigation/navigation.gd" id="6_85v47"]
 [ext_resource type="PackedScene" uid="uid://bkenr7s82bs40" path="res://Scenes/gui/selection_area.tscn" id="7_51j7b"]
+[ext_resource type="Script" path="res://Scenes/astar.gd" id="9_14vmo"]
+[ext_resource type="Script" path="res://Scenes/flood_fill.gd" id="10_qi3g1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_joo6w"]
 texture = ExtResource("2_otoo7")
@@ -53,5 +55,11 @@ script = ExtResource("5_71fwy")
 
 [node name="Navigation" type="Node" parent="."]
 script = ExtResource("6_85v47")
+
+[node name="AstarPathfinder" type="Node" parent="Navigation"]
+script = ExtResource("9_14vmo")
+
+[node name="FloodFill" type="Node" parent="Navigation"]
+script = ExtResource("10_qi3g1")
 
 [node name="SelectionArea" parent="." instance=ExtResource("7_51j7b")]
