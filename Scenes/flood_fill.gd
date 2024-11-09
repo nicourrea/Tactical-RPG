@@ -53,6 +53,23 @@ func navigation_character_movement(moving_character: Character, movement_range: 
 		# update visited_tiles, also updating first_non_evaluated_index
 		first_non_evaluated_index = min(first_non_evaluated_index, update_visited_tiles(visited_tiles, potential_moves))
 	return get_just_tiles(visited_tiles)
+	
+func navigation_tile_movement(tile_of_moving_character: Vector2i, movement_range: int) -> Array[Vector2i]:
+	var visited_tiles: Array[TileCostPair]
+	var first_non_evaluated_index = 0
+	
+	var starting_pose = TileCostPair.new(tile_of_moving_character, movement_range)
+	var character_occupied_tiles: Array[Vector2i] = get_character_occupied_tiles()
+	
+	# evaluate players location as first calculation
+	visited_tiles = _calc_single_step(starting_pose, character_occupied_tiles)
+	
+	while first_non_evaluated_index != len(visited_tiles):
+		var potential_moves = _calc_single_step(visited_tiles[first_non_evaluated_index], character_occupied_tiles)
+		first_non_evaluated_index += 1
+		# update visited_tiles, also updating first_non_evaluated_index
+		first_non_evaluated_index = min(first_non_evaluated_index, update_visited_tiles(visited_tiles, potential_moves))
+	return get_just_tiles(visited_tiles)
 
 func get_just_tiles(tile_cost_pair_array: Array[TileCostPair]) -> Array[Vector2i]:
 	var just_tile_array: Array[Vector2i]

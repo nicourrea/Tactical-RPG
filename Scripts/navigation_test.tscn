@@ -63,3 +63,5 @@ script = ExtResource("9_14vmo")
 script = ExtResource("10_qi3g1")
 
 [node name="SelectionArea" parent="." instance=ExtResource("7_51j7b")]
+
+[node name="SelectionArea2" parent="." instance=ExtResource("7_51j7b")]
