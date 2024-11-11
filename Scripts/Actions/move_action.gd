@@ -20,3 +20,4 @@ func _perform_sub_action(target: Variant) -> CommandQueue:
 	cmd_q.add_command(CommandMove.new(_character, target))
 	return cmd_q
 	
+"res://Scripts/Actions/move_action.gd"

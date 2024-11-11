@@ -23,6 +23,10 @@ MapServices="*res://Scripts/Services/map_services.gd"
 
 gdscript/warnings/integer_division=0
 
+[dotnet]
+
+project/assembly_name="RPGGame"
+
 [input]
 
 camera_pan_up={

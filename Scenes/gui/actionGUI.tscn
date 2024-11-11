@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://cq121fy8hanvu"]
+
+[ext_resource type="Script" path="res://Scenes/gui/actionGUI.gd" id="1_4smmo"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 7.0
+offset_top = -5.0
+offset_right = 47.0
+offset_bottom = 35.0
+script = ExtResource("1_4smmo")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -40.0
+offset_bottom = -20.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+clip_contents = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 0
+offset_right = 390.0
+offset_bottom = 59.0
