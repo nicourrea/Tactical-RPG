@@ -10,6 +10,6 @@ func _on_LoadLevelButton_pressed() -> void:
 
 	var level_scene = load(level_scene_path)
 	if level_scene:
-		get_tree().change_scence(level_scene_path)
+		get_tree().change_scene(level_scene_path)
 	else:
 		print("Error loading the level!")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=18 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="8_j6rs6"]
 [ext_resource type="PackedScene" uid="uid://dhrk8hkn0ow7x" path="res://Scenes/characterSelector.tscn" id="9_ju1ws"]
 [ext_resource type="Script" path="res://Scripts/Navigation/navigation.gd" id="10_vmes7"]
+[ext_resource type="PackedScene" uid="uid://cq121fy8hanvu" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4oaln"]
 texture = ExtResource("2_lpk40")
@@ -68,6 +69,17 @@ script = ExtResource("3_f1m6t")
 
 [node name="Navigation" type="Node" parent="level/Services"]
 script = ExtResource("10_vmes7")
+
+[node name="ActionGui" parent="level" instance=ExtResource("12_2h3uy")]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 396.0
+offset_top = 581.0
+offset_right = 396.0
+offset_bottom = 581.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0

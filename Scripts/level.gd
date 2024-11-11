@@ -12,6 +12,8 @@ var map: TileMapLayer
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
 @onready var navigation: Node = $Services/Navigation
+@onready var action_gui: Node = $ActionGui  # Reference to the Action GUI node
+
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -77,6 +79,14 @@ func _ready() -> void:
 	_command_executor = CommandExecutor.new()
 	
 	navigation.load_navigation(map, forces)
+	
+	# Connect ActionGUI signals to handle button presses
+	action_gui.connect("move_action_selected", Callable(self, "_on_move_action"))
+	action_gui.connect("attack_action_selected", Callable(self, "_on_attack_action"))
+
+	
+	# Hide the ActionGUI initially
+	action_gui.hide_gui()
 
 
 func _input(event: InputEvent) -> void:
@@ -191,29 +201,39 @@ func is_selectable(character_: Character) -> bool:
 
 
 func set_selected_character_(character_: Character):
-	# sets the passed in character to the selected character then returns that selected character
-	# if the character passed in is the same as the selected character set selected_character to null
-	# if passed in character is null, unselect character and return null
-	if character_ == null:
-		if selected_character_ != null:
-			# unselect character
-			selected_character_.unselect()
-			selected_character_ = null
-		return selected_character_  # selected_character_ is always null here
-	print("Clicked character ap", character_.get_action_points())
-	if character_ == selected_character_:
-		# unselect character and set to null, selected_character_ cant be null here
+	# Check if the passed-in character is null or the same as the current selection
+	if character_ != selected_character_:
+		# If there was a previously selected character, unselect it
 		if selected_character_ != null:
 			selected_character_.unselect()
-			selected_character_ = null
-		return selected_character_  # selected_character_ is always null here
 		
-	# here we know that the selected_characters is going to be set to a character
-	if selected_character_ != null:
-		selected_character_.unselect()
-	selected_character_ = character_
-	selected_character_.select()
-	return selected_character_
+		# Set the new selected character and highlight it
+		selected_character_ = character_
+		if selected_character_ != null:
+			selected_character_.select()
+			
+			# Show action buttons for the selected character
+			action_gui.show_actions([
+				{"name": "Move"},    # Define actions with a "name" key for display
+				{"name": "Attack"},
+				{"name": "Use Item"}
+			])
+		else:
+			# If the new selection is null, hide the action GUI
+			action_gui.hide_gui()
+	else:
+		# Unselect the character and hide the action GUI
+		if selected_character_ != null:
+			selected_character_.unselect()
+		selected_character_ = null
+		action_gui.hide_gui()
+
+
+
+
+	# Print the selected character's name for debugging
+	print("Selected Character:", selected_character_.name if selected_character_ else "None")
+
 
 
 func move_character(character: Character, xy: Vector2i) -> void:
@@ -310,4 +330,16 @@ func set_active_force(force: Force) -> void:
 			return
 		index_of_passed_force += 1
 	assert(false, "Force does not exist in forces array")
-			
+	
+# Implement the action methods for each button press
+func _on_move_action():
+	if selected_character_ != null:
+		print("Executing Move action from GUI")
+		selected_character_.start_move_action()
+
+func _on_attack_action():
+	if selected_character_ != null:
+		print("Executing Attack action from GUI")
+		selected_character_.start_basic_attack_action()
+
+# End turn handling, still triggered by key "0"
