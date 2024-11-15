@@ -1,14 +1,14 @@
 class_name LightAttackAction
 extends Action
+# @TODO use range multiplier
 # var _range_multiplier = 2
-var _relative_attack_range = [[2, 0], [0, 2], [-2, 0], [0, -2]]
+var _relative_attack_range = [[2, 0], [0, 2], [-2, 0], [0, -2],[1, 0], [0, 1], [-1, 0], [0, -1],[1, 1], [1, 1], [-1, -1], [-1, -1],[1,-1],[-1,1]]
 
 func _init(character: Character) -> void:
 	super._init(character)
 	# Attack action logic for characters using the CharacterSelectorService
 	selector_function = Callable(MapServices, "load_character_selector")
 	highlight_color = Color(1,0.2,0,0.7)
-
 
 # This method returns the list of valid targets (enemies) the character can attack.
 func get_valid_targets() -> Array[Variant]:
@@ -32,7 +32,7 @@ func _perform_sub_action(target: Variant) -> CommandQueue:
 	# todo, overhaul attack alogrthim by making a strike class
 	var cmd_q = CommandQueue.new()
 	var damage_amount = _character.calculate_damage(target)
-	
+	#@TODO Make addtl command to execute action again (check if it's first time)
 	# target.change_hp(-damage_amount)
 	cmd_q.add_command(CommandDamamge.new(target, damage_amount))
 	return cmd_q
