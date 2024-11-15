@@ -19,7 +19,7 @@ func _ready() -> void:
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
 	var move_action = MoveAction.new(self)
-	var basic_attack = HeavyAttackAction.new(self)
+	var basic_attack = AttackAction.new(self)
 	action_list.append(move_action)
 	action_list.append(basic_attack)
 	pass 
