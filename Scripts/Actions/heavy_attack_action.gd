@@ -28,6 +28,8 @@ func get_in_range_targets() -> Array[Variant]:
 	return all_tiles
 
 func get_target_movement_position(character: Character, target: Variant) -> Vector2i:
+	#@TODO simplify
+	#@TODO check state of target movement tile, move as far as able
 	var deltaX = target.get_current_tile().x - character.get_current_tile().x
 	var deltaY = target.get_current_tile().y - character.get_current_tile().y
 	var target_movement_pos = Vector2i(0,0)
@@ -46,14 +48,14 @@ func get_target_movement_position(character: Character, target: Variant) -> Vect
 			target_movement_pos.x = target.get_current_tile().x - _knockback_amnt
 			target_movement_pos.y = target.get_current_tile().y + _knockback_amnt
 		else:
-			pass #up and to the left
+			#up and to the left
 			target_movement_pos.x = target.get_current_tile().x - _knockback_amnt
 			target_movement_pos.y = target.get_current_tile().y - _knockback_amnt
 	
 	if(deltaX == 0):
-		target_movement_pos.x = 0
+		target_movement_pos.x = target.get_current_tile().x
 	if(deltaY == 0):
-		target_movement_pos.y = 0
+		target_movement_pos.y = target.get_current_tile().y
 	return target_movement_pos
 
 
