@@ -45,6 +45,7 @@ sources/2 = SubResource("TileSetAtlasSource_h0vil")
 script = ExtResource("1_u8o2b")
 bluedude = ExtResource("2_ydbid")
 redguy = ExtResource("3_t627d")
+debug_mode = 1
 
 [node name="map_01" type="TileMapLayer" parent="."]
 unique_name_in_owner = true
