@@ -1,6 +1,4 @@
-
-[gd_scene load_steps=20 format=4 uid="uid://dlvrhwd6b43w8"]
-
+[gd_scene load_steps=21 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
@@ -14,10 +12,10 @@
 [ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="8_j6rs6"]
 [ext_resource type="PackedScene" uid="uid://dhrk8hkn0ow7x" path="res://Scenes/characterSelector.tscn" id="9_ju1ws"]
 [ext_resource type="Script" path="res://Scripts/Navigation/navigation.gd" id="10_vmes7"]
+[ext_resource type="PackedScene" uid="uid://cq121fy8hanvu" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
 [ext_resource type="Script" path="res://Scenes/astar.gd" id="12_3c7nr"]
 [ext_resource type="Script" path="res://Scenes/flood_fill.gd" id="13_5ny3y"]
-[ext_resource type="PackedScene" uid="uid://cq121fy8hanvu" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
-
+[ext_resource type="Script" path="res://Scenes/EndTurnBanner.gd" id="15_gjakt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4oaln"]
 texture = ExtResource("2_lpk40")
@@ -75,7 +73,6 @@ script = ExtResource("3_f1m6t")
 [node name="Navigation" type="Node" parent="level/Services"]
 script = ExtResource("10_vmes7")
 
-
 [node name="AstarPathfinder" type="Node" parent="level/Services/Navigation"]
 script = ExtResource("12_3c7nr")
 
@@ -93,6 +90,16 @@ offset_bottom = 581.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="EndTurnBanner" type="Control" parent="level"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 500.0
+offset_right = 500.0
+script = ExtResource("15_gjakt")
+
+[node name="Sprite2D" type="Sprite2D" parent="level/EndTurnBanner"]
+position = Vector2(60, 35)
+scale = Vector2(0.25, 0.25)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0

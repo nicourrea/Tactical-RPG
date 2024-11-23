@@ -13,6 +13,9 @@ var map: TileMapLayer
 @onready var character_selector: Node2D = $Services/CharacterSelector
 @onready var navigation: Node = $Services/Navigation
 @onready var action_gui: Node = $ActionGui  # Reference to the Action GUI node
+@onready var turn_banner = $EndTurnBanner  # Adjust path to your TurnBanner node
+@onready var end_turn_banner = $EndTurnBanner  # Reference to the EndTurnBanner node
+
 
 
 # Stores the currently selected character, null if no character is selected
@@ -25,66 +28,80 @@ var active_force: Force :
 	get:
 		return forces[_index_of_active_force]
 
+
+
 # stores the node of the selector which is currently active, i.e. the player is 
 # picking a target for one of their actions
 var active_selector_ = null
 
+# Reference to the Commander
+#var commander_ai = load("res://Scripts/ScriptAI/commanderAI.gd").new()
+
+
+
+
 # handles command execution and control the command timeline
 var _command_executor: CommandExecutor
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.selected_character_ = null
 	
-	# create two forces, the 'player' force is blue, while the 'enemy' is red
-	# the player controls both atm
+	# Create two forces: player and enemy
 	var player_force: Force = Force.new("Player")
 	var enemy_force: Force = Force.new("Enemy")
-	forces = [player_force, enemy_force]  # the order of this array dictacts turn order of the forces
+	forces = [player_force, enemy_force]  # The order of this array dictates the turn order
 	
-	# spawn in the number of characters we want, 
-	# the npc characters will eventually be spawned by the map
-	# while the player force will be dependent on the party they bring
+	# Initialize CommanderAI with enemy and player forces
+	#commander_ai = load("res://Scripts/ScriptAI/commanderAI.gd").new()
+	#commander_ai.set_forces(enemy_force, player_force)
+	
+	# Spawn characters and assign AI to each enemy character
 	for i in range(amt_characters):
-		# load character data
-		
-		# split into teams
 		if i % 2 == 0:
+			# Player character setup
 			var character_data: CharacterData = CharacterData.new(bluedude)
-			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-			add_child(c)
-			player_force.add_character(c)
+			var player_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(player_character)
+			player_force.add_character(player_character)
 		else:
+			# Enemy character setup
 			var character_data: CharacterData = CharacterData.new(redguy)
-			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-			add_child(c)
-			enemy_force.add_character(c)
+			var enemy_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
+			add_child(enemy_character)
+			enemy_force.add_character(enemy_character)
+			
+			# Initialize CharacterAI for each enemy character
+			#enemy_character.character_ai = load("res://Scripts/ScriptAI/characterAI.gd").new()
+			#enemy_character.character_ai.initialize_character(enemy_character)
+
+	# Initialize the CommandExecutor
+	_command_executor = CommandExecutor.new()
 	
+	# Connect ActionGUI signals only once
+	action_gui.connect("move_action_selected", Callable(self, "_on_move_action"))
+	action_gui.connect("attack_action_selected", Callable(self, "_on_attack_action"))
+	action_gui.hide_gui()
+	
+	# Load map and set character starting positions
 	self.map = %map_01
-  	# give starting positions to the characters
 	var x: int = 0
 	var y: int = 0
 	
-	# move characters onto the map, the tiles alignment is weakly enforced
-	# so its important to be careful when moving them
+	# Move characters to initial positions
 	for f in forces:
 		for c in f.get_characters():
-			self.move_character_to_clicked_tile(c, Vector2i(100+y, 100+x))
+			self.move_character_to_clicked_tile(c, Vector2i(100 + y, 100 + x))
 			x += 32
 		x = 0
 		y += 64
 		
+	# Set up MapServices and navigation
 	MapServices.load_level_node(self)
-	
-	_command_executor = CommandExecutor.new()
-	
 	navigation.load_navigation(map, forces)
-	
-	# Connect ActionGUI signals to handle button presses
-	action_gui.connect("move_action_selected", Callable(self, "_on_move_action"))
-	action_gui.connect("attack_action_selected", Callable(self, "_on_attack_action"))
 
-	
 	# Hide the ActionGUI initially
 	action_gui.hide_gui()
 
@@ -307,14 +324,29 @@ func execute_command_queue(command_queue: CommandQueue):
 	_command_executor.exec_command_queue(command_queue)
 
 
+
 func end_active_force_turn():
-	# ends the forces turn, executing all commands that happen at the end of turn
-	# and sets the next force as the active force
+	# Determine which force is next
 	var index_of_next_force: int = (_index_of_active_force + 1) % len(forces)
 	var cmd_queue: CommandQueue = CommandQueue.new()
 	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
-	print(" end turn", _index_of_active_force ,index_of_next_force)
+	
+	# Show the appropriate turn-end banner for the current force
+	if active_force.name == "Player":
+		turn_banner.show_banner(true)  # Show the player end-turn banner
+	else:
+		turn_banner.show_banner(false)  # Show the enemy end-turn banner
+		
+		# If it's the enemy's turn, trigger the AI after a short delay
+		await get_tree().create_timer(2.0).timeout
+		#commander_ai.take_turn()
+	
+	# Wait for the banner display to complete (2 seconds)
+	await get_tree().create_timer(2.0).timeout
+	
+	print("End turn:", _index_of_active_force, index_of_next_force)
 	execute_command_queue(cmd_queue)
+
 
 
 func set_active_force(force: Force) -> void:
