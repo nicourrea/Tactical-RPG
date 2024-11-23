@@ -1,6 +1,20 @@
+<<<<<<< Updated upstream
 
 [gd_scene load_steps=20 format=4 uid="uid://dlvrhwd6b43w8"]
 
+=======
+<<<<<<< Updated upstream
+[gd_scene load_steps=18 format=4 uid="uid://dlvrhwd6b43w8"]
+=======
+<<<<<<< Updated upstream
+
+[gd_scene load_steps=20 format=4 uid="uid://dlvrhwd6b43w8"]
+
+=======
+[gd_scene load_steps=20 format=4 uid="uid://dlvrhwd6b43w8"]
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
@@ -17,6 +31,8 @@
 [ext_resource type="Script" path="res://Scenes/astar.gd" id="12_3c7nr"]
 [ext_resource type="Script" path="res://Scenes/flood_fill.gd" id="13_5ny3y"]
 [ext_resource type="PackedScene" uid="uid://cq121fy8hanvu" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
+[ext_resource type="Script" path="res://Scenes/astar.gd" id="12_3c7nr"]
+[ext_resource type="Script" path="res://Scenes/flood_fill.gd" id="13_5ny3y"]
 
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4oaln"]
@@ -75,13 +91,26 @@ script = ExtResource("3_f1m6t")
 [node name="Navigation" type="Node" parent="level/Services"]
 script = ExtResource("10_vmes7")
 
+<<<<<<< Updated upstream
 
+=======
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 [node name="AstarPathfinder" type="Node" parent="level/Services/Navigation"]
 script = ExtResource("12_3c7nr")
 
 [node name="FloodFill" type="Node" parent="level/Services/Navigation"]
 script = ExtResource("13_5ny3y")
 
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 [node name="ActionGui" parent="level" instance=ExtResource("12_2h3uy")]
 anchors_preset = -1
 anchor_right = 1.0
@@ -93,7 +122,27 @@ offset_bottom = 581.0
 grow_horizontal = 2
 grow_vertical = 2
 
+<<<<<<< Updated upstream
 
+=======
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+=======
+[node name="TurnImageSprite" type="Sprite2D" parent="level"]
+visible = false
+position = Vector2(575, 25)
+scale = Vector2(0.25, 0.25)
+
+[node name="DisplayTimer" type="Timer" parent="level"]
+one_shot = true
+>>>>>>> Stashed changes
+
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 script = ExtResource("8_j6rs6")
+
+[connection signal="timeout" from="level/DisplayTimer" to="." method="_on_display_timer_timeout"]
+[connection signal="timeout" from="level/DisplayTimer" to="level" method="_on_display_timer_timeout"]
