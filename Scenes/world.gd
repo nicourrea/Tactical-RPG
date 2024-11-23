@@ -18,7 +18,3 @@ func _calc_camera_boundary():
 	var boundary_size: Vector2i = (tile_index_boundary.size) * tile_size
 	return Rect2i(upper_left_corner, boundary_size)
 	
-
-
-func _on_display_timer_timeout() -> void:
-	pass # Replace with function body.
