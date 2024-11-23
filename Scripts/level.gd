@@ -14,6 +14,12 @@ var map: TileMapLayer
 @onready var navigation: Node = $Services/Navigation
 @onready var action_gui: Node = $ActionGui  # Reference to the Action GUI node
 
+@onready var turn_image_sprite = $TurnImageSprite  
+@onready var display_timer = $DisplayTimer         # Timer for controlling image display
+
+@onready var player_turn_image = preload("res://Assets/Sprites/EndTurn/Player End Turn.png")
+@onready var enemy_turn_image = preload("res://Assets/Sprites/EndTurn/Enemy End Turn.png")
+
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -307,14 +313,25 @@ func execute_command_queue(command_queue: CommandQueue):
 	_command_executor.exec_command_queue(command_queue)
 
 
-func end_active_force_turn():
-	# ends the forces turn, executing all commands that happen at the end of turn
-	# and sets the next force as the active force
-	var index_of_next_force: int = (_index_of_active_force + 1) % len(forces)
+func end_active_force_turn() -> void:
+	# Show the correct turn image
+	if active_force.name == "Player":
+		show_turn_image(player_turn_image, 2.0)
+	else:
+		show_turn_image(enemy_turn_image, 2.0)
+
+	# Wait for the image to disappear after the timer ends
+	await display_timer.timeout
+
+	# Advance to the next force
+	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
 	var cmd_queue: CommandQueue = CommandQueue.new()
 	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
-	print(" end turn", _index_of_active_force ,index_of_next_force)
+	print("End turn", _index_of_active_force, index_of_next_force)
 	execute_command_queue(cmd_queue)
+
+
+
 
 
 func set_active_force(force: Force) -> void:
@@ -341,5 +358,16 @@ func _on_attack_action():
 	if selected_character_ != null:
 		print("Executing Attack action from GUI")
 		selected_character_.start_basic_attack_action()
+
+func show_turn_image(texture: Texture, duration: float = 2.0):
+	turn_image_sprite.texture = texture
+	turn_image_sprite.visible = true
+	display_timer.start(duration)
+
+
+func _on_display_timer_timeout():
+	turn_image_sprite.visible = false
+
+
 
 # End turn handling, still triggered by key "0"
