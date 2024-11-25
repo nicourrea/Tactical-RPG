@@ -31,3 +31,5 @@ func navigation_get_furthest_point_in_path(move_range: Array[Vector2i], path: Ar
 	print("No move overlaps with path")
 	return []
 	
+func navigation_flood_fill(character: Character, movement_range: int) -> Array[Vector2i]:
+	return flood_fill.navigation_character_movement(character, movement_range)
