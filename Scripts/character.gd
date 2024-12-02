@@ -8,7 +8,7 @@ var Frames = SpriteFrames
 var _action_points: int
 var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
-var ap_per_turn := 1
+var ap_per_turn := 2
 var _current_tile: Vector2i
 var action_list: Array[Action] = []
 var character_ai: CharacterAI  # AI instance for this character
@@ -19,15 +19,19 @@ var _alive_flag: bool = true
 func _ready() -> void:
 	print(self.get_children())
 	self.get_node("tony").load_animations(Frames)
-	_action_points = 1
+	_action_points = ap_per_turn
 	hpbar.max_value = character_data.max_hp
 	hpbar.value = character_data.hp
 
 	# Initialize actions
+	# Move and attack most be index 0, and 1 for ai characters
+	# index 2 is the end turn command, which removes all ap, 
 	var move_action = MoveAction.new(self)
 	var basic_attack = AttackAction.new(self)
+	var end_turn = EndTurnAction.new(self)
 	action_list.append(move_action)
 	action_list.append(basic_attack)
+	action_list.append(end_turn)
 
 	# Initialize CharacterAI
 	character_ai = CharacterAI.new()

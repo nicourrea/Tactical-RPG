@@ -17,9 +17,16 @@ func take_turn():
 		if character.is_alive() and character.get_action_points() > 0:
 			print("AI deciding action for", character.name)
 			character.character_ai.decide_action(player_force)
+			
 
-
-
+func take_single_turn():
+	assign_goals()
+	for character in enemy_force.get_characters():
+		if character.is_alive() and character.get_action_points() > 0:
+			print("AI deciding action for", character.name, " ",character.get_action_points())
+			character.character_ai.decide_action(player_force)
+			return true
+	return false
 
 # Analyze the battlefield and assign goals to each character
 func assign_goals():

@@ -7,7 +7,7 @@ var sprite
 var highlight_color: Color = Color(1,1,1)
 
 # cooldown variables
-var turn_cooldown: int = 0
+var turn_cooldown: int = 1
 var remaining_cooldown: int  # how many turns left untill can be used again
 
 # chargers variables
