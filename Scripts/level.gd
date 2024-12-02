@@ -173,6 +173,7 @@ func kill_character(character: Character) -> void:
 	character_force.add_to_death_list(character)
 	print(character.name, " has died.")
 
+
 # this function allows you to re-add the character later if needed, possibly?
 func unkill_character(character: Character) -> void:
 	character.show()
@@ -195,6 +196,7 @@ func get_character_force(character: Character) -> Force:
 	print("ERROR, character is not in a force")
 	assert(false)
 	return forces[0]
+
 
 func get_dead_character_force(character: Character) -> Force:
 	# returns the force the character is part of
@@ -226,8 +228,6 @@ func is_selectable(character_: Character) -> bool:
 	return true
 
 
-
-
 func set_selected_character_(character_: Character):
 	# Check if the passed-in character is null or the same as the current selection
 	if character_ != selected_character_:
@@ -256,12 +256,8 @@ func set_selected_character_(character_: Character):
 		selected_character_ = null
 		action_gui.hide_gui()
 
-
-
-
 	# Print the selected character's name for debugging
 	print("Selected Character:", selected_character_.name if selected_character_ else "None")
-
 
 
 func move_character(character: Character, xy: Vector2i) -> void:
@@ -343,7 +339,6 @@ func end_active_force_turn():
 	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
 	var cmd_queue: CommandQueue = CommandQueue.new()
 	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
-
 	# If the active force is the player, show the end turn banner and switch to the enemy turn
 	if active_force.name == "Player":
 		# Show Player End Turn Banner
@@ -352,7 +347,9 @@ func end_active_force_turn():
 
 		# Execute Enemy AI Turn after Player End Turn Banner
 		print("Enemy AI Turn Begins")
-		commander_ai.take_turn()
+		# commander_ai.take_turn()
+		while commander_ai.take_single_turn():
+			await get_tree().create_timer(1).timeout
 
 		# Show Enemy End Turn Banner
 		turn_banner.show_banner(false)  # false for Enemy End Turn Banner

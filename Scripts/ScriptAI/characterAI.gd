@@ -3,12 +3,18 @@ class_name CharacterAI
 
 # AI-related properties
 var character: Character
+var move_action: MoveAction
+var basic_attack_action: AttackAction
+var end_turn_action: EndTurnAction
 var target: Character = null
 var goal: String  
 
 # Initialize CharacterAI with the character instance it controls
 func initialize_character(character_instance: Character) -> void:
 	character = character_instance
+	move_action = character.action_list[0]
+	basic_attack_action = character.action_list[1]
+	end_turn_action = character.action_list[2]
 
 # Set the current goal for the AI 
 func set_goal(new_goal: String) -> void:
@@ -29,6 +35,7 @@ func decide_action(player_force: Force):
 	else:
 		# No valid target
 		print("No valid target for AI to act upon.")
+		_end_turn_early()
 
 # Finds the closest player character to the controlled character
 func find_closest_target(player_force: Force) -> Character:
@@ -58,12 +65,16 @@ func execute_attack(target: Character):
 		print(character.name, "attacked", target.name)
 	else:
 		print(character.name, "has no valid attack action against", target.name)
+		_end_turn_early()
+
+# set ap to zero so character is no longer considered during ai control
+func _end_turn_early():
+	end_turn_action.perform_action(character)
 
 # Determines the best attack action\
 func get_best_attack_action(target: Character) -> Action:
-	for action in character.action_list:
-		if action is AttackAction and action.can_be_used():
-			return action
+	if basic_attack_action.can_be_used():
+		return basic_attack_action
 	return null
 
 func move_closer_to_adjacent_tile_with_astar(target: Character):
@@ -87,6 +98,7 @@ func move_closer_to_adjacent_tile_with_astar(target: Character):
 	# If there are no valid adjacent tiles, return without moving
 	if valid_adjacent_tiles.size() == 0:
 		print("No valid adjacent tiles to move towards.")
+		_end_turn_early()
 		return
 
 	# Movement range (maximum distance the AI can move in one turn)
@@ -122,13 +134,15 @@ func move_closer_to_adjacent_tile_with_astar(target: Character):
 	if final_tile:
 		# Check if the final tile is walkable and not occupied by the player
 		if MapServices.is_tile_walkable(final_tile) and MapServices.get_characters_on_tile(final_tile).size() == 0:
-			var move_command = CommandMove.new(character, final_tile)
-			if move_command.is_valid():
-				var command_queue = CommandQueue.new()
-				command_queue.add_command(move_command)
-				MapServices.execute_command_queue(command_queue)
-				print("AI moved", character.name, "to adjacent tile", final_tile)
-		else:
-			print("Final tile is either occupied or blocked.")
+			move_action.perform_action(final_tile)
+			#var move_command = CommandMove.new(character, final_tile)
+			#if move_command.is_valid():
+				#var command_queue = CommandQueue.new()
+				#command_queue.add_command(move_command)
+				#MapServices.execute_command_queue(command_queue)
+				#print("AI moved", character.name, "to adjacent tile", final_tile)
+		#else:
+			#print("Final tile is either occupied or blocked.")
 	else:
 		print("No valid path to an adjacent tile near", target.name)
+		_end_turn_early()
