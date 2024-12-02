@@ -37,7 +37,42 @@ func _undo_command() -> bool:
 	last_command.undo()
 	return true
 
+
+# returns true of the last action is undoable by the player
+# the player is not allowed to undo past an end of tun action
+# the implementation of this is regretable
+func can_undo() -> bool:
+	# the end turn command results in a lot more commands, so the only way to check if we are undoing
+	# a end turn command is to go to the last check point and check the first command after that checkpoint
+	# since the command timeline is needless restricitve on reading - we can only read the current element
+	# we need to 'unwind' the command timeline, then 'rewind'
+	var last_command = _cmd_timeline.step_back_()
+	if last_command == null:
+		return false
+	last_command = _cmd_timeline.step_back_()
+	var step_backs = 2
+	
+	while not _cmd_timeline.current_command is CommandCheckpoint:
+		last_command = _cmd_timeline.step_back_()
+		if last_command == null:
+			break
+		step_backs += 1	
+	_cmd_timeline.step_forward_()
+	step_backs -=1 
+		
+	if _cmd_timeline.current_command is CommandEndTurn:
+		for i in range(step_backs):
+			_cmd_timeline.step_forward_()
+		return false
+	
+	for i in range(step_backs):
+			_cmd_timeline.step_forward_()
+	return true
+
+
 func undo_action() -> bool:
+	if not can_undo():
+		return false
 	# undo last command which may be a checkpoint
 	var last_command: Command = _cmd_timeline.step_back_()
 	
