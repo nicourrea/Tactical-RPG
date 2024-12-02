@@ -8,7 +8,7 @@ var _command_string: Array[Command] = []
 var _current_index = -1
 var _command_count: int = 0
 
-var _current_command: Command:
+var current_command: Command:
 	get:
 		return _command_string[_current_index]
 
@@ -19,13 +19,13 @@ func _init() -> void:
 func step_forward_() -> Command:
 	if _current_index < _command_count - 1:
 		_current_index += 1
-		return _current_command
+		return current_command
 	return null
 
 # undo commands, if there are any
 func step_back_() -> Command:
 	if _current_index > -1:
-		var old_current = _current_command
+		var old_current = current_command
 		_current_index -= 1
 		return old_current
 	return null

@@ -29,7 +29,6 @@ var active_force: Force :
 		return forces[_index_of_active_force]
 
 
-
 # stores the node of the selector which is currently active, i.e. the player is 
 # picking a target for one of their actions
 var active_selector_ = null
@@ -38,11 +37,8 @@ var active_selector_ = null
 var commander_ai = load("res://Scripts/ScriptAI/commanderAI.gd").new()
 
 
-
-
 # handles command execution and control the command timeline
 var _command_executor: CommandExecutor
-
 
 
 # Called when the node enters the scene tree for the first time.
@@ -110,6 +106,9 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# player is not allowed to act when its not their turn
+	if not active_force.name == "Player":
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			var mouse_location: Vector2i = get_global_mouse_position()
@@ -339,8 +338,9 @@ func end_active_force_turn():
 	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
 	var cmd_queue: CommandQueue = CommandQueue.new()
 	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
+	execute_command_queue(cmd_queue)
 	# If the active force is the player, show the end turn banner and switch to the enemy turn
-	if active_force.name == "Player":
+	if not active_force.name == "Player":
 		# Show Player End Turn Banner
 		turn_banner.show_banner(true)  # true for Player End Turn Banner
 		await get_tree().create_timer(2.0).timeout
@@ -357,16 +357,20 @@ func end_active_force_turn():
 
 		# Automatically switch back to Player Turn
 		print("Player Turn Begins")
-		cmd_queue.add_command(CommandEndTurn.new(forces[index_of_next_force], active_force))  # Back to player
-		_index_of_active_force = 0  # Reset to player
+		# cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))  # Back to player
+		# _index_of_active_force = 0  # Reset to player
+		index_of_next_force = (_index_of_active_force + 1) % forces.size()
+		cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
+		execute_command_queue(cmd_queue)
 	else:
 		# Automatically switch to Player Turn without skipping
 		print("Player Turn Begins (No Banner)")
-		_index_of_active_force = index_of_next_force
+		# _index_of_active_force = index_of_next_force
 
 	# Execute queued commands and advance the turn
+	
 	print("End turn:", _index_of_active_force, index_of_next_force)
-	execute_command_queue(cmd_queue)
+	
 
 
 
