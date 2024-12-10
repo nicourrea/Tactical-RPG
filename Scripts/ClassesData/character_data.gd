@@ -1,5 +1,8 @@
 class_name CharacterData
 
+#force, valid types: player, enemy
+var force: String = "none" 
+
 #stats
 var level: int
 var hp: int = 10

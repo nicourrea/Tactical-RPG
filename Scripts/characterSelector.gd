@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			process_click(event.global_position)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
-			cancel_selector()
+			process_right_click(event.global_position)
 
 # Character selector specific methods
 func load_character_selector(valid_list: Array[Character], callback: Callable, in_range_list: Array[Vector2i], color_highlight: Color = Color(1,1,1,1)):
@@ -54,6 +54,18 @@ func load_character_selector(valid_list: Array[Character], callback: Callable, i
 	active_callback = callback
 	outline.modulate = color_highlight
 	background.modulate = color_highlight
+
+# Detect right click on characters and invoke the callback if clicked on valid character
+func process_right_click(click_location: Vector2):
+	for character in valid_characters:
+		if character.global_point_in_hitbox(click_location):
+			show_character_gui(character)
+			return true
+	
+	# No valid character selected, cancel selection
+	clear_character_highlights()
+	active_callback = Callable()
+	return false
 
 # Detect click on characters and invoke the callback if clicked on valid character
 func process_click(click_location: Vector2):
@@ -73,6 +85,23 @@ func process_click(click_location: Vector2):
 	clear_character_highlights()
 	active_callback = Callable()
 	return false
+	
+# Show the appropriate character GUI when right clicked
+func show_character_gui(c):
+	if c.character_data.force == "player":
+		# Load and display character GUI
+		var gui_scene = load("res://Scenes/gui/character_gui.tscn").instantiate()
+		get_tree().root.add_child(gui_scene)
+		# Update GUI with character information
+		$"../../CharacterGui/CharName".text = "tony"
+		#c.character_data.name
+
+		## Lock GUI to the right side of the screen
+		#gui_scene.rect_position = Vector2(
+			#screen_size.x - gui_scene.rect_size.x, 
+			#(window_size.y - gui_scene.rect_size.y) / 2
+		#)
+
 
 # Clear highlights from all characters
 func clear_character_highlights():

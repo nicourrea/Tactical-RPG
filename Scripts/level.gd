@@ -54,11 +54,13 @@ func _ready() -> void:
 			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(c)
 			player_force.add_character(c)
+			c.character_data.force = "player"
 		else:
 			var character_data: CharacterData = CharacterData.new(redguy)
 			var c: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(c)
 			enemy_force.add_character(c)
+			c.character_data.force = "enemy"
 	
 	self.map = %map_01
   	# give starting positions to the characters

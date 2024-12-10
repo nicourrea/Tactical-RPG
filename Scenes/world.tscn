@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://dlvrhwd6b43w8"]
+[gd_scene load_steps=19 format=4 uid="uid://dlvrhwd6b43w8"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_36f6b"]
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_m48q8"]
@@ -10,9 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://bkenr7s82bs40" path="res://Scenes/gui/selection_area.tscn" id="7_jsvem"]
 [ext_resource type="Texture2D" uid="uid://ca1xwi0gmggth" path="res://Assets/Sprites/sand.png" id="7_umxp8"]
 [ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="8_j6rs6"]
-[ext_resource type="PackedScene" uid="uid://dhrk8hkn0ow7x" path="res://Scenes/characterSelector.tscn" id="9_ju1ws"]
+[ext_resource type="PackedScene" path="res://Scenes/characterSelector.tscn" id="9_ju1ws"]
 [ext_resource type="Script" path="res://Scripts/Navigation/navigation.gd" id="10_vmes7"]
-[ext_resource type="PackedScene" uid="uid://cq121fy8hanvu" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
+[ext_resource type="PackedScene" path="res://Scenes/gui/actionGUI.tscn" id="12_2h3uy"]
+[ext_resource type="Texture2D" uid="uid://tl8jndi1ldn4" path="res://Assets/Sprites/Characters/Character GUIs/Player Character Info Gui.png" id="13_l3cwb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4oaln"]
 texture = ExtResource("2_lpk40")
@@ -80,6 +81,33 @@ offset_right = 396.0
 offset_bottom = 581.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CharacterGui" type="Control" parent="level"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="level/CharacterGui"]
+layout_mode = 0
+offset_left = 931.0
+offset_top = 14.0
+offset_right = 1187.0
+offset_bottom = 782.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("13_l3cwb")
+stretch_mode = 5
+
+[node name="CharName" type="Label" parent="level/CharacterGui"]
+layout_mode = 0
+offset_left = 1009.0
+offset_top = 43.0
+offset_right = 1056.0
+offset_bottom = 66.0
+text = "NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
