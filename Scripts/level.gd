@@ -94,6 +94,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			$CharacterGui.hide()
 			var mouse_location: Vector2i = get_global_mouse_position()
 			# if there is a active selector, pass on this click to it
 			if active_selector_ != null:
@@ -107,6 +108,27 @@ func _input(event: InputEvent) -> void:
 			if clicked_character_ != null:
 				if is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
+					
+		# same as above, but for right clicks
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+			var mouse_location: Vector2i = get_global_mouse_position()
+			# if there is a active selector, pass on this click to it
+			if active_selector_ != null:
+				active_selector_.process_click(mouse_location)
+				active_selector_ = null
+				return
+			# check to see if any characters got clicked, then store it in clicked_character_
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
+			
+			# if the character that was clicked can be selected, make it selected
+			# Also show the character GUI and fill in the data
+			if clicked_character_ != null:
+				if is_selectable(clicked_character_):
+					set_selected_character_(clicked_character_)
+					$CharacterGui.show()
+					$CharacterGui/CharName.text = clicked_character_.get_char_name()
+					$CharacterGui/HP.text = str(clicked_character_.get_hp(), " / ", clicked_character_.character_data.max_hp)
+					$CharacterGui/FORCE.text = clicked_character_.character_data.force
 	
 	# procces nonclick events, 
 	# the action keybinds will be expected to move to the action gui when that is created

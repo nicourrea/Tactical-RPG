@@ -30,7 +30,7 @@ var resistance_growth: float
 
 #animation stuff
 var animations: SpriteFrames
-var name: String = "tony"
+var char_name: String = "tony"
 
 #setters
 func _init(animations_2d: SpriteFrames) -> void:
