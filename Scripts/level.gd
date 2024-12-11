@@ -125,6 +125,14 @@ func _input(event: InputEvent) -> void:
 			if clicked_character_ != null:
 				if is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
+					if clicked_character_.character_data.force == "enemy":
+						var texture_gui = get_node("CharacterGui/TextureRect")
+						var enemy_gui = load("res://Assets/Sprites/Characters/Character GUIs/Enemy Character Info Gui.png")
+						texture_gui.texture = enemy_gui
+					else:
+						var texture_gui = get_node("CharacterGui/TextureRect")
+						var player_gui = load("res://Assets/Sprites/Characters/Character GUIs/Player Character Info Gui.png")
+						texture_gui.texture = player_gui
 					$CharacterGui.show()
 					$CharacterGui/CharName.text = clicked_character_.get_char_name()
 					$CharacterGui/HP.text = str(clicked_character_.get_hp(), " / ", clicked_character_.character_data.max_hp)
