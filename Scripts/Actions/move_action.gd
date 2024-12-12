@@ -10,7 +10,7 @@ func _init(character: Character) -> void:
 
 #returns the list of valid tiles the character can move to
 func get_valid_targets() -> Array[Variant]:
-	var valid_tiles = MapServices.character_movement_tiles(_character, movement_range)
+	var valid_tiles = MapServices.character_movement_tiles(_character, _character.character_data.movement_range)
 	return valid_tiles
 	
 #moves character to the selected tile
