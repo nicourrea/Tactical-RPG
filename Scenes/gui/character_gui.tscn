@@ -1,25 +1,49 @@
-[gd_scene load_steps=5 format=3 uid="uid://b0nt0x156pi03"]
+[gd_scene load_steps=2 format=3 uid="uid://b0nt0x156pi03"]
 
-[ext_resource type="Script" path="res://character_gui.gd" id="1_qolht"]
-[ext_resource type="Texture2D" uid="uid://dr63whjwkl162" path="res://Assets/Sprites/CharacterInfoScreen.png" id="2_ayutx"]
-[ext_resource type="SpriteFrames" uid="uid://dmp3h8xv5yvmk" path="res://Assets/SpriteFrames/bluedude.tres" id="2_e8rtt"]
-[ext_resource type="PackedScene" uid="uid://dv4nakdm3nhmt" path="res://Scenes/Characters/tony.tscn" id="3_mts0c"]
+[ext_resource type="Texture2D" uid="uid://tl8jndi1ldn4" path="res://Assets/Sprites/Characters/Character GUIs/Player Character Info Gui.png" id="1_76mib"]
 
-[node name="CharacterGui" type="Node2D"]
-script = ExtResource("1_qolht")
-bluedude = ExtResource("2_e8rtt")
+[node name="CharacterGui" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="CharacterInfoScreen" type="Sprite2D" parent="."]
-position = Vector2(976, 304)
-texture = ExtResource("2_ayutx")
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 931.0
+offset_top = 14.0
+offset_right = 1187.0
+offset_bottom = 782.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_76mib")
+stretch_mode = 5
 
-[node name="tony" parent="CharacterInfoScreen" instance=ExtResource("3_mts0c")]
-position = Vector2(-8, -128)
-scale = Vector2(1.68001, 1.58836)
+[node name="CharName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 39.0
+offset_right = 1051.0
+offset_bottom = 62.0
+text = "NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label" type="Label" parent="CharacterInfoScreen"]
-offset_left = -112.0
-offset_top = -64.0
-offset_right = -72.0
-offset_bottom = -41.0
-text = "HP"
+[node name="HP" type="Label" parent="."]
+layout_mode = 0
+offset_left = 981.0
+offset_top = 337.0
+offset_right = 1079.0
+offset_bottom = 360.0
+text = "HP / MAX HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FORCE" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 288.0
+offset_right = 1054.0
+offset_bottom = 311.0
+text = "FORCE"
+horizontal_alignment = 1
+vertical_alignment = 1
