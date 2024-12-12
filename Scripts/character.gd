@@ -93,6 +93,9 @@ func is_alive() -> bool:
 
 func get_hp() -> int:
 	return character_data.hp
+	
+func get_char_name() -> String:
+	return character_data.char_name
 
 func end_character_turn_resolve_commands() -> CommandQueue:
 	var turn_end_commands_queue: CommandQueue = CommandQueue.new()

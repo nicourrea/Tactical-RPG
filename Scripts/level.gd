@@ -61,16 +61,21 @@ func _ready() -> void:
 		if i % 2 == 0:
 			# Player character setup
 			var character_data: CharacterData = CharacterData.new(bluedude)
+
 			var player_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(player_character)
 			player_force.add_character(player_character)
+      player_character.character_data.force = "player"
+
 		else:
 			# Enemy character setup
 			var character_data: CharacterData = CharacterData.new(redguy)
+
 			character_data.movement_range = 5
 			var enemy_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(enemy_character)
 			enemy_force.add_character(enemy_character)
+      enemy_character.character_data.force = "enemy"
 			
 			# Initialize CharacterAI for each enemy character
 			enemy_character.character_ai = load("res://Scripts/ScriptAI/characterAI.gd").new()
@@ -111,6 +116,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			$CharacterGui.hide()
 			var mouse_location: Vector2i = get_global_mouse_position()
 			# if there is a active selector, pass on this click to it
 			if active_selector_ != null:
@@ -124,6 +130,35 @@ func _input(event: InputEvent) -> void:
 			if clicked_character_ != null:
 				if is_selectable(clicked_character_):
 					set_selected_character_(clicked_character_)
+					
+		# same as above, but for right clicks
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+			var mouse_location: Vector2i = get_global_mouse_position()
+			# if there is a active selector, pass on this click to it
+			if active_selector_ != null:
+				active_selector_.process_click(mouse_location)
+				active_selector_ = null
+				return
+			# check to see if any characters got clicked, then store it in clicked_character_
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
+			
+			# if the character that was clicked can be selected, make it selected
+			# Also show the character GUI and fill in the data
+			if clicked_character_ != null:
+				if is_selectable(clicked_character_):
+					set_selected_character_(clicked_character_)
+					if clicked_character_.character_data.force == "enemy":
+						var texture_gui = get_node("CharacterGui/TextureRect")
+						var enemy_gui = load("res://Assets/Sprites/Characters/Character GUIs/Enemy Character Info Gui.png")
+						texture_gui.texture = enemy_gui
+					else:
+						var texture_gui = get_node("CharacterGui/TextureRect")
+						var player_gui = load("res://Assets/Sprites/Characters/Character GUIs/Player Character Info Gui.png")
+						texture_gui.texture = player_gui
+					$CharacterGui.show()
+					$CharacterGui/CharName.text = clicked_character_.get_char_name()
+					$CharacterGui/HP.text = str(clicked_character_.get_hp(), " / ", clicked_character_.character_data.max_hp)
+					$CharacterGui/FORCE.text = clicked_character_.character_data.force
 	
 	# procces nonclick events, 
 	# the action keybinds will be expected to move to the action gui when that is created
