@@ -106,39 +106,21 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# player is not allowed to act when its not their turn
 	if not active_force.name == "Player":
 		return
+
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			var mouse_location: Vector2i = get_global_mouse_position()
-			# if there is a active selector, pass on this click to it
 			if active_selector_ != null:
 				active_selector_.process_click(mouse_location)
 				active_selector_ = null
 				return
-			# check to see if any characters got clicked, then store it in clicked_character_
-			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			
-			# if the character that was clicked can be selected, make it selected
-			if clicked_character_ != null:
-				if is_selectable(clicked_character_):
-					set_selected_character_(clicked_character_)
-	
-	# procces nonclick events, 
-	# the action keybinds will be expected to move to the action gui when that is created
-	elif event.is_action_pressed("basic_move") and selected_character_ != null and active_selector_ == null:
-		print("load Move action")
-		selected_character_.start_move_action()
-	elif event.is_action_pressed("basic_attack") and selected_character_ != null and active_selector_ == null:
-		selected_character_.start_basic_attack_action()
-		print("load attack action")
-	elif event.is_action_pressed("undo_action", true) and active_selector_ == null:
-		set_selected_character_(null)
-		_command_executor.undo_action()
-	elif event.is_action_pressed("redo_action", true) and active_selector_ == null:
-		set_selected_character_(null)
-		_command_executor.redo_action()
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
+			if clicked_character_ != null and is_selectable(clicked_character_):
+				set_selected_character_(clicked_character_)
+
 	elif event.is_action_pressed("end_turn", true) and active_selector_ == null:
 		print("ending forces turn")
 		set_selected_character_(null)
@@ -154,14 +136,20 @@ func check_character_clicked_(global_pose: Vector2i) -> Character:
 				return c
 	return null
 
+var characters_acted: int = 0
+var actions_performed: int = 0
+
 
 func end_character_action(character: Character) -> void:
 	# This gets called at the very end of the action when the command queue gets sent to the 
 	# command executer. the commands would have already been executed
 	# todo we should get rid of the set_selected_character_(null) when we allow a character
 	# with no actions points to be selected
-	set_selected_character_(null)
-	return
+	actions_performed += 1
+	if actions_performed >= 2 * active_force.get_characters().size():
+		end_active_force_turn()
+	else:
+		set_selected_character_(null)
 
 
 # checks for character death and manages it
@@ -208,22 +196,12 @@ func get_dead_character_force(character: Character) -> Force:
 
 
 func is_selectable(character_: Character) -> bool:
-	# Returns whether or not a character can be selected and controlled
 	if character_ == null:
 		return false
-
-	# Ensure the character belongs to the active force (e.g., the player's force)
 	if not active_force.has_character(character_):
 		return false
-
-	# Ensure the character has action points
-	if character_.get_action_points() == 0:
-		return false
-
-	# Prevent selecting enemy characters
 	if active_force.name != "Player":
 		return false
-
 	return true
 
 
@@ -333,46 +311,33 @@ func execute_command_queue(command_queue: CommandQueue):
 
 
 
+
 func end_active_force_turn():
-	# Determine the next force
-	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
 	var cmd_queue: CommandQueue = CommandQueue.new()
-	cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
-	execute_command_queue(cmd_queue)
-	# If the active force is the player, show the end turn banner and switch to the enemy turn
-	if not active_force.name == "Player":
-		# Show Player End Turn Banner
-		turn_banner.show_banner(true)  # true for Player End Turn Banner
+	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
+	
+	if active_force.name == "Player":
+		turn_banner.show_banner(true)
 		await get_tree().create_timer(2.0).timeout
-
-		# Execute Enemy AI Turn after Player End Turn Banner
-		print("Enemy AI Turn Begins")
-		# commander_ai.take_turn()
-		while commander_ai.take_single_turn():
-			await get_tree().create_timer(1).timeout
-
-		# Show Enemy End Turn Banner
-		turn_banner.show_banner(false)  # false for Enemy End Turn Banner
-		await get_tree().create_timer(2.0).timeout
-
-		# Automatically switch back to Player Turn
-		print("Player Turn Begins")
-		# cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))  # Back to player
-		# _index_of_active_force = 0  # Reset to player
-		index_of_next_force = (_index_of_active_force + 1) % forces.size()
+		print("Enemy Turn Begins")
 		cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
 		execute_command_queue(cmd_queue)
+		execute_enemy_turn()
 	else:
-		# Automatically switch to Player Turn without skipping
-		print("Player Turn Begins (No Banner)")
-		# _index_of_active_force = index_of_next_force
+		turn_banner.show_banner(false)
+		await get_tree().create_timer(2.0).timeout
+		print("Player Turn Begins")
+		cmd_queue.add_command(CommandEndTurn.new(active_force, forces[index_of_next_force]))
+		execute_command_queue(cmd_queue)
+		reset_characters_acted()
 
-	# Execute queued commands and advance the turn
-	
-	print("End turn:", _index_of_active_force, index_of_next_force)
-	
+func execute_enemy_turn():
+	while commander_ai.take_single_turn():
+		await get_tree().create_timer(1).timeout
+	end_active_force_turn()
 
-
+func reset_characters_acted():
+	characters_acted = 0
 
 func set_active_force(force: Force) -> void:
 	# sets the passed in force as the active force
