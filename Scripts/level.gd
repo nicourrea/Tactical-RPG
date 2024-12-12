@@ -65,7 +65,7 @@ func _ready() -> void:
 			var player_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(player_character)
 			player_force.add_character(player_character)
-      player_character.character_data.force = "player"
+			player_character.character_data.force = "player"
 
 		else:
 			# Enemy character setup
@@ -75,7 +75,7 @@ func _ready() -> void:
 			var enemy_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
 			add_child(enemy_character)
 			enemy_force.add_character(enemy_character)
-      enemy_character.character_data.force = "enemy"
+			enemy_character.character_data.force = "enemy"
 			
 			# Initialize CharacterAI for each enemy character
 			enemy_character.character_ai = load("res://Scripts/ScriptAI/characterAI.gd").new()
