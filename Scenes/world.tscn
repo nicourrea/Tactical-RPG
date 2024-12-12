@@ -54,7 +54,6 @@ script = ExtResource("1_m48q8")
 script = ExtResource("1_36f6b")
 bluedude = ExtResource("2_aq8vk")
 redguy = ExtResource("3_otuv6")
-amt_characters = 4
 
 [node name="map" type="Node2D" parent="level"]
 

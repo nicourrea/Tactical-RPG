@@ -30,8 +30,11 @@ func decide_action(player_force: Force):
 			# Attack if within range
 			execute_attack(target)
 		else:
-			# Move closer to an adjacent tile around the target
-			move_closer_to_adjacent_tile_with_astar(target)
+			if move_action.can_be_used():
+				# Move closer to an adjacent tile around the target
+				move_closer_to_adjacent_tile_with_astar(target)
+			else:
+				_end_turn_early()
 	else:
 		# No valid target
 		print("No valid target for AI to act upon.")

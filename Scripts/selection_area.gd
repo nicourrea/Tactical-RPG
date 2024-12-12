@@ -25,7 +25,7 @@ func _input(event: InputEvent) -> void:
 			process_click(event.global_position)
 			pass
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
-			cancel_tile_selector()
+			cancel_selector()
 
 # return true or false whether the selector is active
 func is_active() -> bool:
@@ -60,7 +60,7 @@ func process_click(click_location: Vector2i) -> bool:
 	return is_valid
 	
 # deactivates the selector,
-func cancel_tile_selector():
+func cancel_selector():
 	_clear_all_cells()
 	active_callback = Callable()
 
