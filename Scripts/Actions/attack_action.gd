@@ -35,3 +35,7 @@ func _perform_sub_action(target: Variant) -> CommandQueue:
 	# target.change_hp(-damage_amount)
 	cmd_q.add_command(CommandDamamge.new(target, damage_amount))
 	return cmd_q
+
+# func get_relative_range_from_displacement(_displacement: int) -> Array[Variant]:
+# @TODO produce relative range from offset value
+# problem: Constant offset produces square, diamond shape needs less on the diagonals	
