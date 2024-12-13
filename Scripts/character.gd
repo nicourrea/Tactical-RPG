@@ -10,7 +10,7 @@ var character_data: CharacterData
 @onready var hpbar: TextureProgressBar = $hpbar
 var ap_per_turn := 2
 var _current_tile: Vector2i
-var action_list: Array[Action] = []
+var action_list: Array[Action] = []  # Ensure this is typed to the base Action class
 var character_ai: CharacterAI  # AI instance for this character
 
 var _alive_flag: bool = true
@@ -24,18 +24,25 @@ func _ready() -> void:
 	hpbar.value = character_data.hp
 
 	# Initialize actions
-	# Move and attack most be index 0, and 1 for ai characters
-	# index 2 is the end turn command, which removes all ap, 
-	var move_action = MoveAction.new(self)
-	var basic_attack = AttackAction.new(self)
-	var end_turn = EndTurnAction.new(self)
+	# Ensure all actions inherit from the Action base class
+	var move_action: MoveAction = MoveAction.new(self)
+	var basic_attack: AttackAction = AttackAction.new(self)
+	var aoe_attack: AOEAttackAction = AOEAttackAction.new(self)
+	var heavy_attack: HeavyAttackAction = HeavyAttackAction.new(self)
+	var light_attack: LightAttackAction = LightAttackAction.new(self)
+	var end_turn: EndTurnAction = EndTurnAction.new(self)
+	
+	# Add actions to the action list
 	action_list.append(move_action)
 	action_list.append(basic_attack)
+	action_list.append(aoe_attack)
+	action_list.append(heavy_attack)
+	action_list.append(light_attack)
 	action_list.append(end_turn)
 
 	# Initialize CharacterAI
 	character_ai = CharacterAI.new()
-	character_ai.initialize_character(self)  # Pass self to CharacterAi
+	character_ai.initialize_character(self)  # Pass self to CharacterAI
 
 func start_move_action():
 	action_list[0].activate()
@@ -43,7 +50,16 @@ func start_move_action():
 func start_basic_attack_action():
 	action_list[1].activate()
 
-func calculate_damage(target_character: Character):
+func start_aoe_attack_action():
+	action_list[2].activate()
+
+func start_heavy_attack_action():
+	action_list[3].activate()
+
+func start_light_attack_action():
+	action_list[4].activate()
+
+func calculate_damage(target_character: Character) -> int:
 	# Calculate damage for an attack
 	return 4
 

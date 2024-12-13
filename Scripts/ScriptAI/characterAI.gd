@@ -14,7 +14,7 @@ func initialize_character(character_instance: Character) -> void:
 	character = character_instance
 	move_action = character.action_list[0]
 	basic_attack_action = character.action_list[1]
-	end_turn_action = character.action_list[2]
+	end_turn_action = character.action_list[5]
 
 # Set the current goal for the AI 
 func set_goal(new_goal: String) -> void:
@@ -146,8 +146,6 @@ func move_closer_to_adjacent_tile_with_astar(target: Character):
 				#print("AI moved", character.name, "to adjacent tile", final_tile)
 		#else:
 			#print("Final tile is either occupied or blocked.")
-		else:
-			_end_turn_early()
 	else:
 		print("No valid path to an adjacent tile near", target.name)
 		_end_turn_early()

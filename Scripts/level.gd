@@ -51,6 +51,7 @@ func _ready() -> void:
 	# Initialize CommanderAI with enemy and player forces
 	commander_ai = load("res://Scripts/ScriptAI/commanderAI.gd").new()
 	commander_ai.set_forces(enemy_force, player_force)
+
 	var character_constructor = CharacterInstances.new()
 	var player_characters_data: Array[CharacterData] = character_constructor.get_player_character_data()
 	var player_spawn_locations: Array[Vector2i] = character_constructor.get_player_spawn_locations()
@@ -81,8 +82,10 @@ func _ready() -> void:
 	# Connect ActionGUI signals only once
 	action_gui.connect("move_action_selected", Callable(self, "_on_move_action"))
 	action_gui.connect("attack_action_selected", Callable(self, "_on_attack_action"))
+	action_gui.connect("aoe_attack_action_selected", Callable(self, "_on_aoe_attack_action"))
+	action_gui.connect("heavy_attack_action_selected", Callable(self, "_on_heavy_attack_action"))
+	action_gui.connect("light_attack_action_selected", Callable(self, "_on_light_attack_action"))
 	action_gui.hide_gui()
-		
 		
 	# Set up MapServices and navigation
 	MapServices.load_level_node(self)
@@ -222,35 +225,27 @@ func is_selectable(character_: Character) -> bool:
 
 
 func set_selected_character_(character_: Character):
-	# Check if the passed-in character is null or the same as the current selection
 	if character_ != selected_character_:
-		# If there was a previously selected character, unselect it
 		if selected_character_ != null:
 			selected_character_.unselect()
-		
-		# Set the new selected character and highlight it
 		selected_character_ = character_
 		if selected_character_ != null:
 			selected_character_.select()
-			
-			# Show action buttons for the selected character
+			# Pass the main menu actions (Move and Attack only)
 			action_gui.show_actions([
-				{"name": "Move"},    # Define actions with a "name" key for display
-				{"name": "Attack"},
-				{"name": "Use Item"}
+				{"name": "Move"},
+				{"name": "Attack"}
 			])
 		else:
-			# If the new selection is null, hide the action GUI
 			action_gui.hide_gui()
 	else:
-		# Unselect the character and hide the action GUI
 		if selected_character_ != null:
 			selected_character_.unselect()
 		selected_character_ = null
 		action_gui.hide_gui()
-
-	# Print the selected character's name for debugging
 	print("Selected Character:", selected_character_.name if selected_character_ else "None")
+
+
 
 
 func move_character(character: Character, xy: Vector2i) -> void:
@@ -376,13 +371,28 @@ func set_active_force(force: Force) -> void:
 # Implement the action methods for each button press
 func _on_move_action():
 	if selected_character_ != null:
-		print("Executing Move action from GUI")
+		print("Executing Move action")
 		selected_character_.start_move_action()
 
 func _on_attack_action():
+	# Handle the attack submenu (this is already managed by ActionGUI)
+	print("Attack menu opened")
+
+func _on_aoe_attack_action():
 	if selected_character_ != null:
-		print("Executing Attack action from GUI")
-		selected_character_.start_basic_attack_action()
+		print("Executing AOE Attack action")
+		selected_character_.start_aoe_attack_action()
+
+func _on_heavy_attack_action():
+	if selected_character_ != null:
+		print("Executing Heavy Attack action")
+		selected_character_.start_heavy_attack_action()
+
+func _on_light_attack_action():
+	if selected_character_ != null:
+		print("Executing Light Attack action")
+		selected_character_.start_light_attack_action()
+
 
 # End turn handling, still triggered by key "0"
 @onready var victory_screen = preload("res://Scenes/Objects/victory_screen.tscn")
