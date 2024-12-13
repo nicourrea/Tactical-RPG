@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjs42csdsors2"]
+[gd_scene load_steps=3 format=3 uid="uid://cjs42csdsors2"]
 
 [ext_resource type="Texture2D" uid="uid://by6te1rppiuo7" path="res://Assets/Sprites/victory_screen.png" id="1_fpehg"]
+[ext_resource type="Script" path="res://Scenes/Objects/exit_button.gd" id="2_awi1k"]
 
 [node name="VictoryScreen" type="Node2D"]
 
@@ -8,3 +9,11 @@
 position = Vector2(575, 326.5)
 scale = Vector2(1.03078, 1.19675)
 texture = ExtResource("1_fpehg")
+
+[node name="ExitButton" type="Button" parent="."]
+offset_left = 428.0
+offset_top = 570.0
+offset_right = 696.0
+offset_bottom = 640.0
+text = "Exit"
+script = ExtResource("2_awi1k")
