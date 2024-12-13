@@ -80,6 +80,7 @@ script = ExtResource("12_3c7nr")
 script = ExtResource("13_5ny3y")
 
 [node name="ActionGui" parent="level" instance=ExtResource("12_2h3uy")]
+visible = false
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
