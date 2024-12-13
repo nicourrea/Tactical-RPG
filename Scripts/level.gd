@@ -10,10 +10,10 @@ var map: TileMapLayer
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
 @onready var navigation: Node = $Services/Navigation
-@onready var action_gui: Node = $ActionGui 
 @onready var turn_banner = $EndTurnBanner  
 @onready var end_turn_banner = $EndTurnBanner  
 @onready var character_gui: Control = $CharacterGui
+@onready var action_gui: Control = $"../Gui/ActionGui"
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -235,7 +235,7 @@ func set_selected_character_(character_: Character):
 			action_gui.show_actions([
 				{"name": "Move"},
 				{"name": "Attack"}
-			])
+			], character_)
 		else:
 			action_gui.hide_gui()
 	else:

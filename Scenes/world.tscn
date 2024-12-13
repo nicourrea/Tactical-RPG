@@ -79,17 +79,6 @@ script = ExtResource("12_3c7nr")
 [node name="FloodFill" type="Node" parent="level/Services/Navigation"]
 script = ExtResource("13_5ny3y")
 
-[node name="ActionGui" parent="level" instance=ExtResource("12_2h3uy")]
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 530.0
-offset_top = 550.0
-offset_right = 530.0
-offset_bottom = 550.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="CharacterGui" parent="level" instance=ExtResource("13_qt1jd")]
 visible = false
 
@@ -108,3 +97,16 @@ scale = Vector2(0.25, 0.25)
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 script = ExtResource("8_j6rs6")
+
+[node name="Gui" type="CanvasLayer" parent="."]
+
+[node name="ActionGui" parent="Gui" instance=ExtResource("12_2h3uy")]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 423.0
+offset_top = 555.0
+offset_right = -413.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
