@@ -102,7 +102,7 @@ func _show_attack_submenu():
 
 
 func _on_move_action_button_pressed(button):
-	if not _current_character.action_list[0].can_be_used():
+	if _current_character == null or not _current_character.action_list[0].can_be_used():
 		return
 		
 	emit_signal("move_action_selected")
@@ -115,21 +115,21 @@ func _on_move_action_button_pressed(button):
 	last_selected_icon_path = move_icon_path
 
 func _on_aoe_attack_action_button_pressed(button = null):
-	if not _current_character.action_list[2].can_be_used():
+	if _current_character == null or not _current_character.action_list[2].can_be_used():
 		return
 	emit_signal("aoe_attack_action_selected")
 	print("Action selected: AOE Attack")
 	_reset_to_main_menu()
 
 func _on_heavy_attack_action_button_pressed(button = null):
-	if not _current_character.action_list[3].can_be_used():
+	if _current_character == null or not _current_character.action_list[3].can_be_used():
 		return
 	emit_signal("heavy_attack_action_selected")
 	print("Action selected: Heavy Attack")
 	_reset_to_main_menu()
 
 func _on_light_attack_action_button_pressed(button = null):
-	if not _current_character.action_list[4].can_be_used():
+	if _current_character == null or not _current_character.action_list[4].can_be_used():
 		return
 	emit_signal("light_attack_action_selected")
 	print("Action selected: Light Attack")
@@ -147,7 +147,7 @@ func _reset_to_main_menu():
 	show_actions([
 		{"name": "Move"},
 		{"name": "Attack"}
-	], null)
+	], _current_character)
 
 
 # Hide the GUI
