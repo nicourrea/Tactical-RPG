@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjs42csdsors2"]
+
+[ext_resource type="Texture2D" uid="uid://by6te1rppiuo7" path="res://Assets/Sprites/victory_screen.png" id="1_fpehg"]
+
+[node name="VictoryScreen" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575, 326.5)
+scale = Vector2(1.03078, 1.19675)
+texture = ExtResource("1_fpehg")

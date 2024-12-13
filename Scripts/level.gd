@@ -159,6 +159,9 @@ func kill_character(character: Character) -> void:
 	var character_force = get_character_force(character)
 	character_force.add_to_death_list(character)
 	print(character.name, " has died.")
+	
+	if character_force.name == "Enemy":
+		check_victory_condition()
 
 
 # this function allows you to re-add the character later if needed, possibly?
@@ -313,9 +316,15 @@ func execute_command_queue(command_queue: CommandQueue):
 
 
 func end_active_force_turn():
+	if active_force.name == "Player":
+		for c in active_force.get_characters():
+			if c.get_action_points() > 0:
+				print("Player still has actions available")
+				return  # Don't end player's turn if any character has action points
+
 	var cmd_queue: CommandQueue = CommandQueue.new()
 	var index_of_next_force: int = (_index_of_active_force + 1) % forces.size()
-	
+
 	if active_force.name == "Player":
 		turn_banner.show_banner(true)
 		await get_tree().create_timer(2.0).timeout
@@ -365,3 +374,20 @@ func _on_attack_action():
 		selected_character_.start_basic_attack_action()
 
 # End turn handling, still triggered by key "0"
+@onready var victory_screen = preload("res://Scenes/Objects/victory_screen.tscn")
+
+func check_victory_condition():
+	var enemy_force = forces[1]  # Assuming enemy force is always at index 1
+	if enemy_force.get_characters().size() == 0:
+		show_victory_screen()
+
+func show_victory_screen():
+	var victory_instance = victory_screen.instantiate()
+	add_child(victory_instance)
+	
+	# Optional: Add a timer to keep the victory screen visible
+	await get_tree().create_timer(5.0).timeout
+
+func restart_game():
+	# Implement logic to restart the game or load the main menu
+	get_tree().reload_current_scene()
