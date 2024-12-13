@@ -7,16 +7,13 @@ var map: TileMapLayer
 @export var bluedude: SpriteFrames
 @export var redguy: SpriteFrames
 
-# number of characters we want
-@export var amt_characters: int
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
 @onready var navigation: Node = $Services/Navigation
 @onready var action_gui: Node = $ActionGui 
 @onready var turn_banner = $EndTurnBanner  
 @onready var end_turn_banner = $EndTurnBanner  
-
-
+@onready var character_gui: Control = $CharacterGui
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
@@ -44,6 +41,7 @@ var _command_executor: CommandExecutor
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.selected_character_ = null
+	self.map = %map_01
 	
 	# Create two forces: player and enemy
 	var player_force: Force = Force.new("Player")
@@ -53,28 +51,29 @@ func _ready() -> void:
 	# Initialize CommanderAI with enemy and player forces
 	commander_ai = load("res://Scripts/ScriptAI/commanderAI.gd").new()
 	commander_ai.set_forces(enemy_force, player_force)
-
-
+	var character_constructor = CharacterInstances.new()
+	var player_characters_data: Array[CharacterData] = character_constructor.get_player_character_data()
+	var player_spawn_locations: Array[Vector2i] = character_constructor.get_player_spawn_locations()
+	var enemy_characters_data: Array[CharacterData] = character_constructor.get_enemy_character_data()
+	var enemy_spawn_locations: Array[Vector2i] = character_constructor.get_enemy_spawn_locations() 
 	
-	# Spawn characters and assign AI to each enemy character
-	for i in range(amt_characters):
-		if i % 2 == 0:
-			# Player character setup
-			var character_data: CharacterData = CharacterData.new(bluedude)
-			var player_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-			add_child(player_character)
-			player_force.add_character(player_character)
-		else:
-			# Enemy character setup
-			var character_data: CharacterData = CharacterData.new(redguy)
-			character_data.movement_range = 5
-			var enemy_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(character_data)
-			add_child(enemy_character)
-			enemy_force.add_character(enemy_character)
-			
-			# Initialize CharacterAI for each enemy character
-			enemy_character.character_ai = load("res://Scripts/ScriptAI/characterAI.gd").new()
-			enemy_character.character_ai.initialize_character(enemy_character)
+	# spawn player characters
+	for i in len(player_characters_data):
+		var player_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(player_characters_data[i])
+		add_child(player_character)
+		player_force.add_character(player_character)
+		self.move_character_to_tile(player_character, player_spawn_locations[i])
+		
+	# spawn enemy characters
+	for i in len(enemy_characters_data):
+		var enemy_character: Character = load("res://Scenes/Characters/character.tscn").instantiate().with_data(enemy_characters_data[i])
+		add_child(enemy_character)
+		enemy_force.add_character(enemy_character)
+		
+		# Initialize CharacterAI for each enemy character
+		enemy_character.character_ai = load("res://Scripts/ScriptAI/characterAI.gd").new()
+		enemy_character.character_ai.initialize_character(enemy_character)
+		self.move_character_to_tile(enemy_character, enemy_spawn_locations[i])
 
 	# Initialize the CommandExecutor
 	_command_executor = CommandExecutor.new()
@@ -83,19 +82,7 @@ func _ready() -> void:
 	action_gui.connect("move_action_selected", Callable(self, "_on_move_action"))
 	action_gui.connect("attack_action_selected", Callable(self, "_on_attack_action"))
 	action_gui.hide_gui()
-	
-	# Load map and set character starting positions
-	self.map = %map_01
-	var x: int = 0
-	var y: int = 0
-	
-	# Move characters to initial positions
-	for f in forces:
-		for c in f.get_characters():
-			self.move_character_to_clicked_tile(c, Vector2i(100 + y, 100 + x))
-			x += 32
-		x = 0
-		y += 64
+		
 		
 	# Set up MapServices and navigation
 	MapServices.load_level_node(self)
@@ -112,6 +99,7 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			character_gui.hide()
 			var mouse_location: Vector2i = get_global_mouse_position()
 			# if there is a active selector, pass on this click to it
 			if active_selector_ != null:
@@ -121,15 +109,34 @@ func _input(event: InputEvent) -> void:
 			# check to see if any characters got clicked, then store it in clicked_character_
 			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			if clicked_character_ != null and is_selectable(clicked_character_):
-				set_selected_character_(clicked_character_)
+			  set_selected_character_(clicked_character_)
+					
+		# same as above, but for right clicks
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+			var mouse_location: Vector2i = get_global_mouse_position()
+			# if there is a active selector, pass on this click to it
+			#if active_selector_ != null:
+				#active_selector_.cancel_selector()
+				#active_selector_ = null
+			# check to see if any characters got clicked, then store it in clicked_character_
+			var clicked_character_ = self.check_character_clicked_(mouse_location)
+			
+			# if the character that was clicked can be selected, make it selected
+			# Also show the character GUI and fill in the data
+			if clicked_character_ != null:
+				character_gui.display_character_gui(clicked_character_)
+	
 	elif event.is_action_pressed("undo_action", true) and active_selector_ == null:
 		set_selected_character_(null)
+		character_gui.hide()
 		_command_executor.undo_action()
 	elif event.is_action_pressed("redo_action", true) and active_selector_ == null:
 		set_selected_character_(null)
+		character_gui.hide()
 		_command_executor.redo_action()
 	elif event.is_action_pressed("end_turn", true) and active_selector_ == null:
 		print("ending forces turn")
+		character_gui.hide()
 		set_selected_character_(null)
 		end_active_force_turn()
 
