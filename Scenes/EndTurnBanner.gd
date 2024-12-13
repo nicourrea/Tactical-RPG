@@ -1,6 +1,7 @@
 extends Control
 
-@onready var banner_sprite = $Sprite2D
+# @onready var banner_sprite = $Sprite2D
+@onready var banner_sprite: Sprite2D = $Sprite2D
 
 # Paths to the banner images
 var player_end_turn_banner_path = "res://Assets/Sprites/End Turn/Player End Turn.png"
