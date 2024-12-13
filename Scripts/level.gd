@@ -109,7 +109,7 @@ func _input(event: InputEvent) -> void:
 			# check to see if any characters got clicked, then store it in clicked_character_
 			var clicked_character_ = self.check_character_clicked_(mouse_location)
 			if clicked_character_ != null and is_selectable(clicked_character_):
-			  set_selected_character_(clicked_character_)
+				set_selected_character_(clicked_character_)
 					
 		# same as above, but for right clicks
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
