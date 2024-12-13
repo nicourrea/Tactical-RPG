@@ -15,14 +15,14 @@ func get_player_spawn_locations() -> Array[Vector2i]:
 
 func get_enemy_character_data() -> Array[CharacterData]:
 	var enemy_characters: Array[CharacterData] = []
-	for i in range(1):
+	for i in range(13):
 		enemy_characters.append(_basic_enemy())
 	return enemy_characters
 	
 
 func get_enemy_spawn_locations() -> Array[Vector2i]:
-	# return [Vector2i(6, 7), Vector2i(2, 17), Vector2i(3, 17), Vector2i(19,9), Vector2i(22,9), Vector2i(19,17), Vector2i(22,17), Vector2i(19,4), Vector2i(19,2), Vector2i(33,17), Vector2i(33,18), Vector2i(25,17), Vector2i(25,18)]
-	return [Vector2i(6,7)] 
+	return [Vector2i(6, 7), Vector2i(2, 17), Vector2i(3, 17), Vector2i(19,9), Vector2i(22,9), Vector2i(19,17), Vector2i(22,17), Vector2i(19,4), Vector2i(19,2), Vector2i(33,17), Vector2i(33,18), Vector2i(25,17), Vector2i(25,18)]
+	# return [Vector2i(6,7)] 
 func _basic_player() -> CharacterData:
 	var player_1: CharacterData = CharacterData.new(player_sprites)
 	player_1.max_hp = 15
