@@ -79,21 +79,6 @@ script = ExtResource("12_3c7nr")
 [node name="FloodFill" type="Node" parent="level/Services/Navigation"]
 script = ExtResource("13_5ny3y")
 
-[node name="CharacterGui" parent="level" instance=ExtResource("13_qt1jd")]
-visible = false
-
-[node name="EndTurnBanner" type="Control" parent="level"]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 500.0
-offset_right = 500.0
-script = ExtResource("15_gjakt")
-
-[node name="Sprite2D" type="Sprite2D" parent="level/EndTurnBanner"]
-position = Vector2(60, 35)
-scale = Vector2(0.25, 0.25)
-
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 script = ExtResource("8_j6rs6")
@@ -110,3 +95,18 @@ offset_right = -413.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CharacterGui" parent="Gui" instance=ExtResource("13_qt1jd")]
+visible = false
+
+[node name="EndTurnBanner" type="Control" parent="Gui"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 500.0
+offset_right = 500.0
+script = ExtResource("15_gjakt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gui/EndTurnBanner"]
+position = Vector2(60, 35)
+scale = Vector2(0.25, 0.25)

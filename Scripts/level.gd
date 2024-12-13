@@ -10,10 +10,10 @@ var map: TileMapLayer
 @onready var selection_area: Node2D = $Services/SelectionArea
 @onready var character_selector: Node2D = $Services/CharacterSelector
 @onready var navigation: Node = $Services/Navigation
-@onready var turn_banner = $EndTurnBanner  
-@onready var end_turn_banner = $EndTurnBanner  
-@onready var character_gui: Control = $CharacterGui
+@onready var turn_banner = $EndTurnBanner   
 @onready var action_gui: Control = $"../Gui/ActionGui"
+@onready var character_gui: Control = $"../Gui/CharacterGui"
+@onready var end_turn_banner: Control = $"../Gui/EndTurnBanner"
 
 # Stores the currently selected character, null if no character is selected
 var selected_character_: Character
