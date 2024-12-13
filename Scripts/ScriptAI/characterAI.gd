@@ -146,6 +146,8 @@ func move_closer_to_adjacent_tile_with_astar(target: Character):
 				#print("AI moved", character.name, "to adjacent tile", final_tile)
 		#else:
 			#print("Final tile is either occupied or blocked.")
+		else:
+			_end_turn_early()
 	else:
 		print("No valid path to an adjacent tile near", target.name)
 		_end_turn_early()
